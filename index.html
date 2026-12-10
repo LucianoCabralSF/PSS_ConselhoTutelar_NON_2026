@@ -2,1954 +2,1652 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1e3a8a" />
   <title>PSS Conselho Tutelar 2026 - CMDCA Nova Olinda do Norte</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --primary: #1e3a8a;
-      --primary-2: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #15803d;
-      --warn-bg: #fef08a;
-      --warn-text: #854d0e;
-      --error-bg: #fee2e2;
-      --error-text: #b91c1c;
-      --ok-bg: #dcfce7;
-      --ok-text: #15803d;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      --shadow-hover: 0 10px 25px rgba(15, 23, 42, 0.1);
-      --radius: 16px;
+      --azul: #1e3a8a;
+      --azul-2: #1d4ed8;
+      --azul-claro: #eff6ff;
+      --texto: #0f172a;
+      --suave: #475569;
+      --linha: #cbd5e1;
+      --fundo: #f1f5f9;
+      --erro: #b91c1c;
+      --erro-fundo: #fef2f2;
+      --ok: #166534;
+      --ok-fundo: #f0fdf4;
+      --aviso: #78350f;
+      --aviso-fundo: #fffbeb;
+      --raio: 12px;
     }
-
     * { box-sizing: border-box; }
-
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f8fafc;
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .page {
-      min-height: 100vh;
-      padding: 32px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1000px;
-    }
-
-    .app-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: box-shadow 0.3s ease;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
-      color: white;
-      padding: 32px;
-      position: relative;
-    }
-
-    .topbar::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .logo-stack {
-      flex-shrink: 0;
-    }
-
-    .logo-main {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .header-text {
-      flex-grow: 1;
-    }
-
-    .header-text h1 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.3;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .header-text h2 {
-      margin: 6px 0 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .header-text p {
-      margin: 8px 0 0;
-      font-size: 13px;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    .subhead {
-      margin-top: 16px;
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 99px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      backdrop-filter: blur(4px);
-    }
-
-    .content {
-      padding: 32px;
-    }
-
-    .notice {
-      border-radius: 12px;
-      padding: 16px;
-      padding-left: 44px;
-      margin-bottom: 24px;
-      font-size: 14.5px;
-      line-height: 1.5;
-      border: 1px solid transparent;
-      position: relative;
-    }
-
-    .notice::before {
-      content: 'ℹ️';
-      position: absolute;
-      left: 14px;
-      top: 15px;
-      font-size: 18px;
-      line-height: 1.2;
-    }
-    .notice.warn::before { content: '⚠️'; }
-    .notice.error::before { content: '❌'; }
-    .notice.ok::before { content: '✅'; }
-
-    .notice.warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: #fde047;
-    }
-
-    .notice.error {
-      background: var(--error-bg);
-      color: var(--error-text);
-      border-color: #fca5a5;
-    }
-
-    .notice.ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: #86efac;
-    }
-
-    .section {
-      margin-bottom: 32px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-    }
-
-    .section h3 {
-      margin: 0 0 20px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .section h3::before {
-      content: '';
-      display: block;
-      width: 4px;
-      height: 18px;
-      background: var(--primary-2);
-      border-radius: 4px;
-    }
-
-    .grid {
-      display: grid;
-      gap: 20px;
-    }
-
-    .grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 16px;
-      font-family: inherit;
-      color: var(--text);
-      background: #f8fafc;
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .field input:hover,
-    .field select:hover,
-    .field textarea:hover {
-      border-color: #94a3b8;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--primary-2);
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-    }
-
-    .field input[readonly] {
-      background: #e2e8f0;
-      color: var(--muted);
-      cursor: not-allowed;
-    }
-
-    .field small.error {
-      display: block;
-      margin-top: 6px;
-      color: #dc2626;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .checkbox-box, .option-box {
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      background: #ffffff;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .checkbox-box:hover, .option-box:hover {
-      border-color: #94a3b8;
-      background: #f8fafc;
-    }
-
-    .checkbox-box:has(input:checked), .option-box:has(input:checked) {
-      border-color: var(--primary-2);
-      background: #eff6ff;
-    }
-
-    .checkbox-box label, .option-box label {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      margin: 0;
-      font-size: 14.5px;
       line-height: 1.5;
-      font-weight: 500;
-      color: var(--text);
-      cursor: pointer;
-      width: 100%;
+      color: var(--texto);
+      background: var(--fundo);
+      overflow-wrap: anywhere;
+    }
+    .pular {
+      position: absolute; left: -9999px; top: 0; background: #fff; color: var(--azul);
+      padding: 10px 14px; z-index: 2000; font-weight: 700;
+    }
+    .pular:focus { left: 8px; top: 8px; }
+    .so-leitor {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
 
-    .checkbox-box input[type="checkbox"], .option-box input[type="radio"] {
-      margin-top: 2px;
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
-      cursor: pointer;
-      accent-color: var(--primary-2);
+    /* Faixa do modo de teste */
+    .faixa-teste {
+      background: #7f1d1d; color: #fff; text-align: center; font-weight: 800;
+      padding: 10px 16px; font-size: 15px; letter-spacing: .02em;
+      position: sticky; top: 0; z-index: 900;
     }
 
-    .option-box + .option-box {
-      margin-top: 12px;
+    /* Cabeçalho */
+    .topo { background: var(--azul); color: #fff; border-bottom: 4px solid #f59e0b; }
+    .topo-int {
+      max-width: 880px; margin: 0 auto; padding: 20px 16px;
+      display: flex; gap: 18px; align-items: center;
+    }
+    .topo img {
+      width: 84px; height: 84px; flex: 0 0 auto; object-fit: contain;
+      background: #fff; border-radius: 14px; padding: 6px;
+    }
+    .topo h1 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800; }
+    .topo .municipio { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: #e0e7ff; }
+    .topo .leis { margin: 4px 0 0; font-size: 13px; color: #dbeafe; }
+    .topo .processo {
+      margin: 10px 0 0; font-size: 14px; font-weight: 600; line-height: 1.35;
+      padding-top: 10px; border-top: 1px solid rgba(255,255,255,.3);
     }
 
-    .upload-section.disabled {
-      opacity: 0.5;
-      filter: grayscale(1);
-      pointer-events: none;
-    }
+    main { max-width: 880px; margin: 0 auto; padding: 16px 16px 40px; outline: none; }
 
-    .upload-card {
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 20px;
-      background: #f8fafc;
-      text-align: center;
-      transition: all 0.2s;
+    /* Cartão de status */
+    .status {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: #fff; border: 1px solid var(--linha); border-left-width: 6px;
+      border-radius: var(--raio); padding: 16px; margin-bottom: 16px;
     }
+    .status h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+    .status p { margin: 0; color: var(--texto); }
+    .status .btn { margin-top: 12px; }
+    .status-carregando { border-left-color: var(--azul-2); }
+    .status-aberto { border-left-color: #15803d; background: var(--ok-fundo); }
+    .status-aberto h2 { color: var(--ok); }
+    .status-antes { border-left-color: var(--azul-2); background: var(--azul-claro); }
+    .status-antes h2 { color: var(--azul); }
+    .status-encerrado, .status-indisponivel, .status-erro { border-left-color: var(--erro); background: var(--erro-fundo); }
+    .status-encerrado h2, .status-indisponivel h2, .status-erro h2 { color: var(--erro); }
+    .giro {
+      width: 22px; height: 22px; flex: 0 0 auto; margin-top: 2px;
+      border: 3px solid #bfdbfe; border-top-color: var(--azul-2); border-radius: 50%;
+      animation: gira 0.9s linear infinite;
+    }
+    @keyframes gira { to { transform: rotate(360deg); } }
 
-    .upload-card:hover:not(.disabled) {
-      border-color: var(--primary-2);
-      background: #eff6ff;
+    /* Avisos */
+    .aviso {
+      border: 1px solid transparent; border-left-width: 6px; border-radius: var(--raio);
+      padding: 12px 14px; margin: 0 0 16px; font-size: 15px;
     }
-    
-    .upload-card .field label {
-      display: inline-block;
-      padding: 8px 16px;
-      background: white;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary-2);
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: all 0.2s;
-    }
+    .aviso p { margin: 0; }
+    .aviso p + p, .aviso p + .btn { margin-top: 8px; }
+    .aviso-info { background: var(--aviso-fundo); border-color: #fcd34d; border-left-color: #d97706; color: var(--aviso); }
+    .aviso-ok { background: var(--ok-fundo); border-color: #86efac; border-left-color: #15803d; color: var(--ok); }
+    .aviso-erro { background: var(--erro-fundo); border-color: #fca5a5; border-left-color: var(--erro); color: #7f1d1d; }
+    .aviso:focus { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 
-    .upload-card .field label:hover {
-      background: var(--primary-2);
-      color: white;
-      border-color: var(--primary-2);
+    /* Seções do formulário */
+    .secao {
+      background: #fff; border: 1px solid var(--linha); border-radius: var(--raio);
+      padding: 18px 16px; margin: 0 0 16px; min-width: 0;
     }
-
-    .upload-card input[type="file"] {
-      width: 0.1px;
-      height: 0.1px;
-      opacity: 0;
-      overflow: hidden;
-      position: absolute;
-      z-index: -1;
+    fieldset.secao { margin-left: 0; margin-right: 0; }
+    .secao > h3, .secao > legend.titulo, .cabeca-secao h3 {
+      margin: 0 0 14px; font-size: 18px; line-height: 1.3; color: var(--azul); font-weight: 800;
     }
-
-    .progress {
-      width: 100%;
-      height: 6px;
-      border-radius: 99px;
-      background: #e2e8f0;
-      margin-top: 12px;
-      overflow: hidden;
+    legend.titulo { padding: 0; float: left; width: 100%; }
+    legend.titulo + * { clear: both; }
+    .cabeca-secao { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cabeca-secao h3 { margin: 0; }
+    .distintivo {
+      display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 14px; font-weight: 700;
+      background: var(--azul-claro); color: var(--azul); border: 1px solid #93c5fd;
     }
-
-    .progress > div {
-      height: 100%;
-      width: 0;
-      background: var(--primary-2);
-      transition: width 0.3s ease;
+    .grade { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .campo { min-width: 0; }
+    .campo > label, .rotulo-arq {
+      display: block; margin-bottom: 4px; font-size: 15px; font-weight: 700; color: #1e293b;
     }
+    .opc { font-weight: 500; color: var(--suave); }
+    .dica { margin: 4px 0 0; font-size: 13px; color: var(--suave); }
 
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 8px;
-      word-break: break-all;
-      font-weight: 500;
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="url"],
+    select, textarea {
+      display: block; width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px;
+      font: inherit; font-size: 16px; color: var(--texto); background: #fff;
+      border: 2px solid #94a3b8; border-radius: 10px; appearance: none; -webkit-appearance: none;
     }
-
-    .actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 16px;
+    select {
+      background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+      background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+      background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 36px;
     }
+    textarea { min-height: 96px; resize: vertical; }
+    input[readonly] { background: #e2e8f0; color: #334155; }
+    input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible,
+    input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible, input[type="file"]:focus-visible {
+      outline: 3px solid var(--azul-2); outline-offset: 2px;
+    }
+    [aria-invalid="true"] { border-color: var(--erro) !important; background: var(--erro-fundo); }
+    .erro { display: block; min-height: 0; margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--erro); }
+    .erro:empty { display: none; }
+    .erro:focus { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 
+    /* Caixas de marcar */
+    .caixa {
+      display: flex; gap: 12px; align-items: flex-start; width: 100%;
+      border: 2px solid var(--linha); border-radius: 10px; padding: 12px 14px; margin: 0;
+      background: #fff; cursor: pointer; font-size: 15px; font-weight: 500; line-height: 1.45;
+    }
+    .caixa input { flex: 0 0 auto; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--azul-2); }
+    .caixa:has(input:checked) { border-color: var(--azul-2); background: var(--azul-claro); }
+    .caixa + .caixa, .caixa + .erro + .caixa { margin-top: 10px; }
+    .caixa-aviso { border-color: #fcd34d; background: var(--aviso-fundo); }
+    .data-prazo { font-weight: 800; }
+
+    /* Arquivos */
+    .cartao-arq {
+      border: 2px dashed #94a3b8; border-radius: 10px; padding: 12px; background: #f8fafc; min-width: 0;
+    }
+    .cartao-arq input[type="file"] { width: 100%; font: inherit; font-size: 15px; }
+    .cartao-arq input[type="file"]::file-selector-button {
+      min-height: 44px; margin-right: 12px; padding: 8px 16px; font: inherit; font-weight: 700; font-size: 15px;
+      color: #fff; background: var(--azul-2); border: 0; border-radius: 8px; cursor: pointer;
+    }
+    .cartao-arq input[type="file"]:disabled::file-selector-button { background: #94a3b8; cursor: not-allowed; }
+    .arq-status { margin: 6px 0 0; font-size: 14px; color: var(--suave); min-height: 0; }
+    .arq-status:empty { display: none; }
+    .arq-status.ok { color: var(--ok); font-weight: 600; }
+    .arq-remover {
+      margin-top: 6px; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px;
+      color: var(--azul-2); text-decoration: underline; cursor: pointer; min-height: 40px;
+    }
+    #grupoDocs { border: 0; margin: 0; padding: 0; min-width: 0; }
+    #grupoDocs:disabled { opacity: .5; }
+    .lista-cert { margin: 6px 0 0 20px; padding: 0; }
+
+    /* Botões */
+    .acoes { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 16px 24px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 12px 22px; border: 2px solid transparent; border-radius: 10px;
+      font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; text-align: center;
     }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primario { background: var(--azul-2); color: #fff; }
+    .btn-primario:hover:not(:disabled) { background: var(--azul); }
+    .btn-claro { background: #fff; color: #1e293b; border-color: #94a3b8; }
+    .btn-claro:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-alerta { background: #b45309; color: #fff; }
+    .btn-alerta:hover:not(:disabled) { background: #92400e; }
+    .nota-rodape { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--suave); }
 
-    .btn:active {
-      transform: scale(0.98);
+    /* Sucesso */
+    .sucesso { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px 16px; text-align: center; }
+    .sucesso h2 { margin: 12px 0 6px; font-size: 24px; line-height: 1.25; color: var(--ok); outline: none; }
+    .sucesso .dados {
+      margin: 20px auto 0; max-width: 520px; text-align: left; background: #f8fafc;
+      border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; line-height: 1.8;
     }
+    .sucesso .aviso { text-align: left; max-width: 520px; margin: 16px auto 0; }
+    .sucesso .acoes { max-width: 520px; margin: 16px auto 0; }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
+    /* Janelas (confirmação e envio) */
+    .fundo-janela {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(15,23,42,.65);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
+    .janela { width: 100%; max-width: 480px; max-height: 92vh; overflow: auto; background: #fff; border-radius: 16px; padding: 22px 18px; }
+    .janela h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.3; }
+    .janela p { margin: 0 0 10px; }
+    .janela:focus { outline: none; }
+    progress { width: 100%; height: 14px; margin: 10px 0 6px; accent-color: var(--azul-2); }
+    .cronometro { font-size: 14px; color: var(--suave); }
 
-    .btn-primary {
-      background: var(--primary-2);
-      color: white;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    @media (min-width: 640px) {
+      .topo-int { padding: 24px 20px; }
+      .topo h1 { font-size: 20px; }
+      main { padding: 24px 20px 56px; }
+      .secao { padding: 22px 24px; }
+      .grade-2 { grid-template-columns: 1fr 1fr; }
+      .grade-3 { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: 1 / -1; }
+      .acoes { flex-direction: row-reverse; justify-content: flex-start; }
+      .acoes .btn { min-width: 200px; }
+      .sucesso { padding: 36px 28px; }
     }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    @media (max-width: 420px) {
+      .topo-int { flex-direction: column; text-align: center; }
+      .topo .processo { text-align: center; }
     }
-
-    .btn-dark {
-      background: #0f172a;
-      color: white;
-    }
-
-    .btn-dark:hover:not(:disabled) {
-      background: #1e293b;
-    }
-
-    .btn-warn {
-      background: #d97706;
-      color: white;
-    }
-
-    .btn-warn:hover:not(:disabled) {
-      background: #b45309;
-    }
-
-    .btn-light {
-      background: white;
-      border: 1.5px solid #cbd5e1;
-      color: #334155;
-    }
-
-    .btn-light:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #94a3b8;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      background: #eff6ff;
-      color: var(--primary-2);
-      border: 1px solid #bfdbfe;
-    }
-
-    .split-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .existing-box {
-      border-radius: 12px;
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      padding: 16px;
-      margin-top: 24px;
-      margin-bottom: 24px;
-      line-height: 1.6;
-      font-size: 14.5px;
-    }
-
-    .success-screen {
-      display: none;
-      text-align: center;
-      padding: 60px 24px;
-    }
-
-    .success-screen.active {
-      display: block;
-    }
-
-    .success-card {
-      max-width: 600px;
-      margin: 0 auto;
-      border: none;
-      border-radius: 24px;
-      background: white;
-      padding: 40px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    }
-
-    .success-logo {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 20px;
-      border-radius: 20px;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 8px;
-    }
-
-    .success-card h2 {
-      margin: 16px 0 8px;
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .success-data {
-      margin-top: 32px;
-      text-align: left;
-      border: 1.5px solid var(--line);
-      background: #f8fafc;
-      border-radius: 16px;
-      padding: 24px;
-      line-height: 1.8;
-      font-size: 15px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: white;
-      border-radius: 24px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      padding: 32px;
-      animation: slideUp 0.3s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal h4 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .modal p {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 15px;
-    }
-
-    .modal .info {
-      border-radius: 12px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 16px;
-      line-height: 1.7;
-      font-size: 14.5px;
-      margin-top: 16px;
-    }
-
-    .footer-note {
-      margin-top: 32px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--muted);
-      text-align: center;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-    }
-
-    ul.cert-list {
-      margin: 8px 0 0 24px;
-      padding: 0;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 980px) {
-      .grid-3, .grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .brand-row {
-        flex-direction: column;
-        text-align: center;
-        gap: 16px;
-      }
-      .topbar {
-        padding: 32px 24px;
-      }
-      .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .actions {
-        flex-direction: column;
-      }
-      .btn {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .page {
-        padding: 0;
-      }
-
-      .app-card {
-        border-radius: 0;
-        border: none;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .topbar {
-        padding: 24px 20px;
-      }
-
-      .content {
-        padding: 20px;
-      }
-
-      .section {
-        padding: 20px;
-        border-radius: 20px;
-        margin-bottom: 24px;
-      }
-
-      .section h3 {
-        font-size: 17px;
-        margin-bottom: 16px;
-      }
-
-      .header-text h1 {
-        font-size: 18px;
-      }
-
-      .header-text h2 {
-        font-size: 14px;
-      }
-
-      .header-text p {
-        font-size: 12px;
-      }
-
-      .subhead {
-        font-size: 12px;
-        padding: 6px 12px;
-        margin-top: 12px;
-      }
-
-      .split-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      
-      .checkbox-box label, .option-box label {
-        font-size: 14px;
-      }
-      
-      .upload-card {
-        padding: 16px;
-      }
-      
-      .success-card {
-        padding: 24px 20px;
-        box-shadow: none;
-        border: 1px solid var(--line);
-      }
-      
-      .modal {
-        padding: 24px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      .giro { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="container">
-      <div class="app-card" id="appCard">
-        <div id="formScreen">
-          <div class="topbar">
-            <div class="brand-row">
-              <div class="logo-stack">
-                <img src="./Logo CMDCA.png" alt="Logo do CMDCA" class="logo-main" />
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+
+  <div class="faixa-teste" id="faixaTeste" role="status" hidden>
+    MODO DE TESTE: esta página está liberada apenas para testes. Inscrições feitas agora não valem para o processo.
+  </div>
+
+  <header class="topo">
+    <div class="topo-int">
+      <img src="./Logo CMDCA.png" alt="Logo do CMDCA" width="84" height="84" id="logoCmdca" />
+      <div>
+        <h1>CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA</h1>
+        <p class="municipio">NOVA OLINDA DO NORTE – AMAZONAS</p>
+        <p class="leis">Lei federal 8.069/90 – Leis Municipais nº 16/2001, Nº 121/2014 e Nº 644/2021</p>
+        <p class="processo">Processo Simplificado de Recomposição de Suplentes do Conselho Tutelar – Inscrição On-line 2026</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <noscript>
+      <div class="aviso aviso-erro">Para fazer a inscrição é preciso ativar o JavaScript do seu navegador.</div>
+    </noscript>
+
+    <section id="cartaoStatus" class="status status-carregando" aria-live="polite">
+      <div class="giro" id="statusGiro" aria-hidden="true"></div>
+      <div>
+        <h2 id="statusTitulo">Verificando o período de inscrições…</h2>
+        <p id="statusTexto">Aguarde um instante.</p>
+        <button type="button" class="btn btn-claro" id="statusRetry" hidden>Tentar de novo</button>
+      </div>
+    </section>
+
+    <div id="telaForm" hidden>
+      <div class="aviso aviso-info">
+        <p>Cada candidato pode manter apenas <strong>uma inscrição ativa</strong>. Caso já exista uma inscrição vinculada ao CPF informado, uma nova inscrição somente será aceita mediante confirmação de substituição da anterior.</p>
+      </div>
+      <div class="aviso aviso-ok" id="avisoRascunho" tabindex="-1" hidden><p id="avisoRascunhoTexto"></p></div>
+
+      <form id="formInscricao" novalidate autocomplete="on">
+        <div class="so-leitor" id="resumoErros" role="alert"></div>
+        <fieldset id="campos" style="border:0;margin:0;padding:0;min-width:0">
+
+          <section class="secao" aria-labelledby="h-dados">
+            <h3 id="h-dados">Dados pessoais</h3>
+            <div class="grade grade-3">
+              <div class="campo span-2">
+                <label for="nomeCompleto">Nome completo</label>
+                <input id="nomeCompleto" name="nome" type="text" autocomplete="name" autocapitalize="words" required aria-required="true" aria-describedby="erro-nomeCompleto" />
+                <small class="erro" id="erro-nomeCompleto"></small>
               </div>
 
-              <div class="header-text">
-                <h1>CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA</h1>
-                <h2>NOVA OLINDA DO NORTE – AMAZONAS</h2>
-                <p>Lei federal 8.069/90 – Leis Municipais nº 16/2001, Nº 121/2014 e Nº 644/2021</p>
+              <div class="campo span-2">
+                <div id="slotSelfie"></div>
+              </div>
 
-                <div class="subhead">
-                  Processo Simplificado de Recomposição de Suplentes do Conselho Tutelar – Inscrição On-line 2026
-                </div>
+              <div class="campo">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required aria-required="true" aria-describedby="erro-cpf dica-cpf" />
+                <small class="erro" id="erro-cpf"></small>
+                <p class="dica" id="dica-cpf" hidden></p>
+              </div>
+
+              <div class="campo">
+                <label for="rg">RG</label>
+                <input id="rg" name="rg" type="text" autocomplete="off" required aria-required="true" aria-describedby="erro-rg" />
+                <small class="erro" id="erro-rg"></small>
+              </div>
+
+              <div class="campo">
+                <label for="dataNascimento">Data de nascimento</label>
+                <input id="dataNascimento" name="bday" type="date" autocomplete="bday" required aria-required="true" aria-describedby="erro-dataNascimento" />
+                <small class="erro" id="erro-dataNascimento"></small>
+              </div>
+
+              <div class="campo">
+                <label for="idadeDeclarada">Idade</label>
+                <input id="idadeDeclarada" type="text" readonly tabindex="-1" aria-describedby="dica-idade" />
+                <p class="dica" id="dica-idade">Calculada a partir da data de nascimento.</p>
+              </div>
+
+              <div class="campo">
+                <label for="estadoCivil">Estado civil</label>
+                <input id="estadoCivil" name="estadoCivil" type="text" autocomplete="off" required aria-required="true" aria-describedby="erro-estadoCivil" />
+                <small class="erro" id="erro-estadoCivil"></small>
+              </div>
+
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required aria-required="true" aria-describedby="erro-email" />
+                <small class="erro" id="erro-email"></small>
+              </div>
+
+              <div class="campo">
+                <label for="redeSocial">Instagram ou Facebook</label>
+                <input id="redeSocial" name="redeSocial" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/... ou https://facebook.com/..." required aria-required="true" aria-describedby="erro-redeSocial" />
+                <small class="erro" id="erro-redeSocial"></small>
+              </div>
+
+              <div class="campo">
+                <label for="telefone">Telefone</label>
+                <input id="telefone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="(00) 00000-0000" required aria-required="true" aria-describedby="erro-telefone" />
+                <small class="erro" id="erro-telefone"></small>
+              </div>
+
+              <div class="campo">
+                <label for="endereco">Endereço</label>
+                <input id="endereco" name="endereco" type="text" autocomplete="street-address" required aria-required="true" aria-describedby="erro-endereco" />
+                <small class="erro" id="erro-endereco"></small>
+              </div>
+
+              <div class="campo">
+                <label for="bairro">Bairro</label>
+                <input id="bairro" name="bairro" type="text" autocomplete="address-level3" required aria-required="true" aria-describedby="erro-bairro" />
+                <small class="erro" id="erro-bairro"></small>
               </div>
             </div>
+          </section>
+
+          <section class="secao" aria-labelledby="h-compl">
+            <h3 id="h-compl">Informações complementares</h3>
+            <div class="grade grade-2">
+              <div class="campo">
+                <label for="escolaridade">Escolaridade</label>
+                <select id="escolaridade" name="escolaridade" required aria-required="true" aria-describedby="erro-escolaridade">
+                  <option value="">Selecione…</option>
+                  <option>Ensino Médio Completo</option>
+                  <option>Ensino Superior Incompleto</option>
+                  <option>Ensino Superior Completo</option>
+                  <option>Pós-graduação</option>
+                </select>
+                <small class="erro" id="erro-escolaridade"></small>
+              </div>
+
+              <div class="campo">
+                <label for="situacaoSuplenciaAnterior">Situação de suplência anterior</label>
+                <select id="situacaoSuplenciaAnterior" name="situacaoSuplenciaAnterior" required aria-required="true" aria-describedby="erro-situacaoSuplenciaAnterior">
+                  <option value="">Selecione…</option>
+                  <option>Nunca foi suplente</option>
+                  <option>Foi suplente e não renunciou</option>
+                  <option>Foi suplente e renunciou formalmente</option>
+                </select>
+                <small class="erro" id="erro-situacaoSuplenciaAnterior"></small>
+              </div>
+
+              <div class="campo">
+                <label class="caixa" for="participouProcessoAnterior">
+                  <input id="participouProcessoAnterior" name="participouProcessoAnterior" type="checkbox" />
+                  <span>Participou do processo de escolha anterior</span>
+                </label>
+              </div>
+
+              <div class="campo">
+                <label for="classificacaoAnterior">Classificação anterior <span class="opc">(opcional)</span></label>
+                <input id="classificacaoAnterior" name="classificacaoAnterior" type="text" autocomplete="off" />
+              </div>
+            </div>
+          </section>
+
+          <section class="secao" aria-labelledby="h-obs">
+            <h3 id="h-obs">Observações</h3>
+            <div class="campo">
+              <label class="so-leitor" for="observacoes">Observações (opcional)</label>
+              <textarea id="observacoes" name="observacoes" rows="4" aria-labelledby="h-obs"></textarea>
+              <p class="dica">Campo opcional.</p>
+            </div>
+          </section>
+
+          <fieldset class="secao" id="grupoEntrega" aria-describedby="erro-entrega">
+            <legend class="titulo">Entrega de documentos</legend>
+            <label class="caixa" for="documentOptionUpload">
+              <input id="documentOptionUpload" name="documentDeliveryOption" type="radio" value="upload" checked />
+              <span>Fazer upload dos documentos agora</span>
+            </label>
+            <label class="caixa" for="documentOptionPhysical">
+              <input id="documentOptionPhysical" name="documentDeliveryOption" type="radio" value="physical" />
+              <span>Me comprometo em entregar as cópias dos documentos fisicamente na Secretaria Executiva do CMDCA até a data limite de inscrição<span id="prazoEntregaForm" hidden> (<span class="data-prazo" id="prazoEntregaData"></span>)</span>, sob pena de invalidar minha inscrição.</span>
+            </label>
+            <small class="erro" id="erro-entrega"></small>
+          </fieldset>
+
+          <section class="secao" aria-labelledby="h-antec">
+            <h3 id="h-antec">Documento de antecedentes criminais</h3>
+            <div class="aviso aviso-info" style="margin-bottom:0">
+              <p>Envie em <strong>Antecedentes criminais</strong> o documento comprobatório exigido pelo procedimento, em PDF, JPG ou PNG.</p>
+              <ul class="lista-cert">
+                <li>Certidão de antecedentes criminais</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="secao" aria-labelledby="h-docs">
+            <div class="cabeca-secao">
+              <h3 id="h-docs">Documentos obrigatórios</h3>
+              <span class="distintivo" id="contagemArquivos" aria-live="polite"><span id="selectedFilesCount">0</span>/5 enviados</span>
+            </div>
+            <p class="dica" id="dicaLimites" style="margin:0 0 12px">Fotos são reduzidas automaticamente neste aparelho antes do envio. PDF, JPG ou PNG.</p>
+            <fieldset id="grupoDocs">
+              <legend class="so-leitor">Documentos obrigatórios</legend>
+              <div class="grade grade-2" id="slotDocs"></div>
+            </fieldset>
+            <small class="erro" id="erro-arquivosTotal" tabindex="-1"></small>
+          </section>
+
+          <section class="secao" aria-labelledby="h-decl">
+            <h3 id="h-decl">Declarações</h3>
+            <label class="caixa" for="declaraDisponibilidade">
+              <input id="declaraDisponibilidade" name="declaraDisponibilidade" type="checkbox" required aria-required="true" aria-describedby="erro-declaraDisponibilidade" />
+              <span>Confirmo que tenho disponibilidade para exercer a função de Conselheiro Tutelar suplente, nos termos do procedimento.</span>
+            </label>
+            <small class="erro" id="erro-declaraDisponibilidade"></small>
+
+            <label class="caixa" for="declaraNovaManifestacao">
+              <input id="declaraNovaManifestacao" name="declaraNovaManifestacao" type="checkbox" required aria-required="true" aria-describedby="erro-declaraNovaManifestacao" />
+              <span>Confirmo meu interesse em participar deste processo simplificado para recomposição de suplentes.</span>
+            </label>
+            <small class="erro" id="erro-declaraNovaManifestacao"></small>
+
+            <label class="caixa" for="declaraCienciaEdital">
+              <input id="declaraCienciaEdital" name="declaraCienciaEdital" type="checkbox" required aria-required="true" aria-describedby="erro-declaraCienciaEdital" />
+              <span>Declaro ciência integral das regras do edital e das condições da inscrição.</span>
+            </label>
+            <small class="erro" id="erro-declaraCienciaEdital"></small>
+
+            <label class="caixa" for="aceitaLgpd">
+              <input id="aceitaLgpd" name="aceitaLgpd" type="checkbox" required aria-required="true" aria-describedby="erro-aceitaLgpd" />
+              <span>Autorizo o tratamento dos meus dados pessoais e documentos exclusivamente para fins de inscrição, análise, validação, classificação e demais atos administrativos do PSS Conselho Tutelar 2026, nos termos da LGPD.</span>
+            </label>
+            <small class="erro" id="erro-aceitaLgpd"></small>
+          </section>
+
+          <div class="aviso aviso-erro" id="avisoEnvio" tabindex="-1" hidden>
+            <p id="avisoEnvioTexto"></p>
+            <button type="button" class="btn btn-claro" id="avisoEnvioAcao" hidden></button>
           </div>
 
-          <div class="content">
-            <div class="notice warn" id="periodNotice">
-              Cada candidato pode manter apenas <strong>uma inscrição ativa</strong>. Caso já exista uma inscrição vinculada ao CPF informado, uma nova inscrição somente será aceita mediante confirmação de substituição da anterior.
-            </div>
-
-            <div class="notice ok hidden" id="draftNotice"></div>
-            <div class="notice error hidden" id="globalError"></div>
-
-            <form id="inscricaoForm">
-              <div class="section">
-                <h3>Dados pessoais</h3>
-                <div class="grid grid-3">
-                  <div class="field">
-                    <label for="nomeCompleto">Nome completo</label>
-                    <input id="nomeCompleto" name="nomeCompleto" type="text" />
-                    <small class="error" data-error-for="nomeCompleto"></small>
-                  </div>
-
-                  <div class="upload-card" style="grid-column: 1 / -1;">
-                    <div class="field">
-                      <label for="file_selfie">Selfie obrigatória (JPG ou PNG)</label>
-                      <input id="file_selfie" type="file" accept=".jpg,.jpeg,.png" capture="user" />
-                      <div class="progress"><div id="progress_selfie"></div></div>
-                      <div class="muted" id="name_selfie"></div>
-                      <small class="error" data-error-for="selfie_file"></small>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <label for="cpf">CPF</label>
-                    <input id="cpf" name="cpf" type="text" maxlength="14" />
-                    <small class="error" data-error-for="cpf"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="rg">RG</label>
-                    <input id="rg" name="rg" type="text" />
-                    <small class="error" data-error-for="rg"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="dataNascimento">Data de nascimento</label>
-                    <input id="dataNascimento" name="dataNascimento" type="date" />
-                    <small class="error" data-error-for="dataNascimento"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="idadeDeclarada">Idade</label>
-                    <input id="idadeDeclarada" name="idadeDeclarada" type="text" readonly />
-                    <small class="error" data-error-for="idadeDeclarada"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="estadoCivil">Estado civil</label>
-                    <input id="estadoCivil" name="estadoCivil" type="text" />
-                    <small class="error" data-error-for="estadoCivil"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="email">E-mail</label>
-                    <input id="email" name="email" type="email" />
-                    <small class="error" data-error-for="email"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="redeSocial">Instagram ou Facebook</label>
-                    <input id="redeSocial" name="redeSocial" type="text" placeholder="https://instagram.com/... ou https://facebook.com/..." />
-                    <small class="error" data-error-for="redeSocial"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="telefone">Telefone</label>
-                    <input id="telefone" name="telefone" type="text" maxlength="15" />
-                    <small class="error" data-error-for="telefone"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="endereco">Endereço</label>
-                    <input id="endereco" name="endereco" type="text" />
-                    <small class="error" data-error-for="endereco"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="bairro">Bairro</label>
-                    <input id="bairro" name="bairro" type="text" />
-                    <small class="error" data-error-for="bairro"></small>
-                  </div>
-
-                </div>
-              </div>
-
-              <div class="section">
-                <h3>Informações complementares</h3>
-                <div class="grid grid-2">
-                  <div class="field">
-                    <label for="escolaridade">Escolaridade</label>
-                    <select id="escolaridade" name="escolaridade">
-                      <option>Ensino Médio Completo</option>
-                      <option>Ensino Superior Incompleto</option>
-                      <option>Ensino Superior Completo</option>
-                      <option>Pós-graduação</option>
-                    </select>
-                    <small class="error" data-error-for="escolaridade"></small>
-                  </div>
-
-                  <div class="field">
-                    <label for="situacaoSuplenciaAnterior">Situação de suplência anterior</label>
-                    <select id="situacaoSuplenciaAnterior" name="situacaoSuplenciaAnterior">
-                      <option>Nunca foi suplente</option>
-                      <option>Foi suplente e não renunciou</option>
-                      <option>Foi suplente e renunciou formalmente</option>
-                    </select>
-                  </div>
-
-                  <div class="checkbox-box">
-                    <label>
-                      <input id="participouProcessoAnterior" name="participouProcessoAnterior" type="checkbox" />
-                      Participou do processo de escolha anterior
-                    </label>
-                  </div>
-
-                  <div class="field">
-                    <label for="classificacaoAnterior">Classificação anterior</label>
-                    <input id="classificacaoAnterior" name="classificacaoAnterior" type="text" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="section">
-                <h3>Observações</h3>
-                <div class="field">
-                  <textarea id="observacoes" name="observacoes" rows="4"></textarea>
-                </div>
-              </div>
-
-              <div class="section">
-                <h3>Entrega de documentos</h3>
-                <div class="option-box">
-                  <label>
-                    <input id="documentOptionUpload" name="documentDeliveryOption" type="radio" value="upload" checked />
-                    Fazer upload dos documentos agora
-                  </label>
-                </div>
-                <div class="option-box">
-                  <label>
-                    <input id="documentOptionPhysical" name="documentDeliveryOption" type="radio" value="physical" />
-                    Me comprometo em entregar as cópias dos documentos fisicamente na Secretaria Executiva do CMDCA até a data limite de inscrição, sob pena de invalidar minha inscrição.
-                  </label>
-                </div>
-                <small class="error" data-error-for="documentDeliveryOption"></small>
-              </div>
-
-              <div class="section">
-                <h3>Documento de antecedentes criminais</h3>
-                <div class="notice warn" style="margin-bottom:0;">
-                  Envie em <strong>Antecedentes criminais</strong> o documento comprobatório exigido pelo procedimento, em PDF, JPG ou PNG.
-                  <ul class="cert-list">
-                    <li>Certidão de antecedentes criminais</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="section upload-section" id="uploadSection">
-                <div class="split-head">
-                  <h3 style="margin:0;">Documentos obrigatórios</h3>
-                  <span class="badge"><span id="selectedFilesCount">0</span>/5 enviados</span>
-                </div>
-
-                <div class="grid grid-2">
-                  <div class="upload-card">
-                    <div class="field">
-                      <label for="file_rg">Documento de RG</label>
-                      <input id="file_rg" type="file" accept=".pdf,.jpg,.jpeg,.png" />
-                      <div class="progress"><div id="progress_rg"></div></div>
-                      <div class="muted" id="name_rg"></div>
-                      <small class="error" data-error-for="rg_file"></small>
-                    </div>
-                  </div>
-
-                  <div class="upload-card">
-                    <div class="field">
-                      <label for="file_cpf">Documento de CPF</label>
-                      <input id="file_cpf" type="file" accept=".pdf,.jpg,.jpeg,.png" />
-                      <div class="progress"><div id="progress_cpf"></div></div>
-                      <div class="muted" id="name_cpf"></div>
-                      <small class="error" data-error-for="cpf_file"></small>
-                    </div>
-                  </div>
-
-                  <div class="upload-card">
-                    <div class="field">
-                      <label for="file_comprovante_residencia">Comprovante de residência</label>
-                      <input id="file_comprovante_residencia" type="file" accept=".pdf,.jpg,.jpeg,.png" />
-                      <div class="progress"><div id="progress_comprovante_residencia"></div></div>
-                      <div class="muted" id="name_comprovante_residencia"></div>
-                      <small class="error" data-error-for="comprovante_residencia_file"></small>
-                    </div>
-                  </div>
-
-                  <div class="upload-card">
-                    <div class="field">
-                      <label for="file_certificado_escolaridade">Certificado de escolaridade</label>
-                      <input id="file_certificado_escolaridade" type="file" accept=".pdf,.jpg,.jpeg,.png" />
-                      <div class="progress"><div id="progress_certificado_escolaridade"></div></div>
-                      <div class="muted" id="name_certificado_escolaridade"></div>
-                      <small class="error" data-error-for="certificado_escolaridade_file"></small>
-                    </div>
-                  </div>
-
-                  <div class="upload-card">
-                    <div class="field">
-                      <label for="file_certidoes_negativas">Antecedentes criminais</label>
-                      <input id="file_certidoes_negativas" type="file" accept=".pdf,.jpg,.jpeg,.png" />
-                      <div class="progress"><div id="progress_certidoes_negativas"></div></div>
-                      <div class="muted" id="name_certidoes_negativas"></div>
-                      <small class="error" data-error-for="certidoes_negativas_file"></small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="section">
-                <h3>Declarações</h3>
-
-                <div class="checkbox-box" style="margin-bottom:12px;">
-                  <label>
-                    <input id="declaraDisponibilidade" name="declaraDisponibilidade" type="checkbox" />
-                    Confirmo que tenho disponibilidade para exercer a função de Conselheiro Tutelar suplente, nos termos do procedimento.
-                  </label>
-                </div>
-
-                <div class="checkbox-box" style="margin-bottom:12px;">
-                  <label>
-                    <input id="declaraNovaManifestacao" name="declaraNovaManifestacao" type="checkbox" />
-                    Confirmo meu interesse em participar deste processo simplificado para recomposição de suplentes.
-                  </label>
-                </div>
-
-                <div class="checkbox-box" style="margin-bottom:12px;">
-                  <label>
-                    <input id="declaraCienciaEdital" name="declaraCienciaEdital" type="checkbox" />
-                    Declaro ciência integral das regras do edital e das condições da inscrição.
-                  </label>
-                </div>
-
-                <div class="checkbox-box">
-                  <label>
-                    <input id="aceitaLgpd" name="aceitaLgpd" type="checkbox" />
-                    Autorizo o tratamento dos meus dados pessoais e documentos exclusivamente para fins de inscrição, análise, validação, classificação e demais atos administrativos do PSS Conselho Tutelar 2026, nos termos da LGPD.
-                  </label>
-                </div>
-              </div>
-
-              <div class="existing-box hidden" id="existingBox"></div>
-
-              <div class="actions">
-                <button class="btn btn-primary" type="submit" id="submitBtn">Enviar inscrição</button>
-                <button class="btn btn-light" type="button" id="resetBtn">Limpar</button>
-              </div>
-
-              <div class="footer-note">
-                Os dados e arquivos preenchidos ficam salvos como rascunho no próprio navegador para que você possa continuar depois no mesmo dispositivo.
-              </div>
-            </form>
+          <div class="acoes">
+            <button class="btn btn-primario" type="submit" id="btnEnviar">Enviar inscrição</button>
+            <button class="btn btn-claro" type="button" id="btnLimpar">Limpar</button>
           </div>
-        </div>
 
-        <div class="success-screen" id="successScreen">
-          <div class="success-card">
-            <img src="./Logo CMDCA.png" alt="Logo do CMDCA" class="success-logo" />
-            <span class="badge">Inscrição concluída</span>
-            <h2 id="successTitle">Inscrição enviada com sucesso</h2>
-            <p id="successSubtitle">O envio foi registrado no sistema.</p>
+          <p class="nota-rodape">
+            O texto que você digita fica salvo como rascunho <strong>somente neste aparelho</strong>, por até 24 horas, para você poder continuar depois. Os documentos e a selfie <strong>não</strong> ficam guardados: será preciso anexá-los de novo. Se estiver usando um computador compartilhado (lan house, escola, trabalho), clique em <strong>Limpar</strong> ao terminar.
+          </p>
+        </fieldset>
+      </form>
+    </div>
 
-            <div class="success-data">
-              <div><strong>Candidato:</strong> <span id="successCandidate">-</span></div>
-              <div><strong>Protocolo:</strong> <span id="successProtocol">-</span></div>
-            </div>
+    <section id="telaSucesso" class="sucesso" hidden aria-labelledby="sucessoTitulo">
+      <span class="distintivo" id="sucessoSelo">Inscrição concluída</span>
+      <h2 id="sucessoTitulo" tabindex="-1">Inscrição enviada com sucesso</h2>
+      <p id="sucessoSub">O envio foi registrado no sistema.</p>
+      <div class="dados">
+        <div><strong>Candidato:</strong> <span id="sucessoCandidato">-</span></div>
+        <div><strong>Protocolo:</strong> <span id="sucessoProtocolo">-</span></div>
+        <div><strong>Data e hora:</strong> <span id="sucessoDataHora">-</span></div>
+      </div>
+      <div class="aviso aviso-info" id="sucessoEntrega" hidden><p id="sucessoEntregaTexto"></p></div>
+      <div class="aviso aviso-info"><p>Baixe e guarde o comprovante agora: depois que você sair desta página, ele não poderá ser gerado de novo.</p></div>
+      <div class="aviso aviso-erro" id="sucessoErroPdf" role="alert" hidden><p id="sucessoErroPdfTexto"></p></div>
+      <div class="acoes">
+        <button class="btn btn-primario" type="button" id="btnComprovante">Baixar comprovante</button>
+        <button class="btn btn-claro" type="button" id="btnNova">Nova consulta</button>
+      </div>
+    </section>
+  </main>
 
-            <div class="actions" style="justify-content:center; margin-top:24px;">
-              <button class="btn btn-primary" type="button" id="downloadReceiptBtn">Baixar comprovante</button>
-              <button class="btn btn-light" type="button" id="newSubmissionBtn">Nova consulta</button>
-            </div>
-          </div>
-        </div>
+  <!-- Confirmação de substituição -->
+  <div class="fundo-janela" id="modalSubst" hidden>
+    <div class="janela" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" aria-describedby="modalTexto" tabindex="-1" id="modalCaixa">
+      <h2 id="modalTitulo">Inscrição já existente</h2>
+      <p id="modalTexto">Já existe uma inscrição ativa vinculada a este CPF.</p>
+      <p>Se você continuar, a inscrição atual substituirá a anterior.</p>
+      <p>Por segurança, a data de nascimento informada precisa ser a mesma da inscrição anterior.</p>
+      <div class="acoes">
+        <button class="btn btn-alerta" type="button" id="modalConfirmar">Confirmar substituição</button>
+        <button class="btn btn-claro" type="button" id="modalCancelar">Cancelar</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="replaceModal">
-    <div class="modal">
-      <h4>Inscrição já existente</h4>
-      <p>Já existe uma inscrição ativa vinculada a este CPF.</p>
-
-      <div class="info" id="replaceInfo"></div>
-
-      <p style="margin-top:14px;">
-        Se você continuar, a inscrição atual substituirá a anterior.
-      </p>
-
-      <div class="actions" style="margin-top:18px;">
-        <button class="btn btn-warn" type="button" id="confirmReplaceBtn">Confirmar substituição</button>
-        <button class="btn btn-light" type="button" id="cancelReplaceBtn">Cancelar</button>
-      </div>
+  <!-- Envio em andamento -->
+  <div class="fundo-janela" id="janelaEnvio" hidden>
+    <div class="janela" role="alertdialog" aria-modal="true" aria-labelledby="envioTitulo" aria-describedby="envioTexto" tabindex="-1" id="envioCaixa">
+      <h2 id="envioTitulo">Enviando sua inscrição</h2>
+      <p><strong>Não feche esta página</strong> e não desligue a internet até terminar. Com internet lenta, isso pode levar alguns minutos.</p>
+      <progress id="envioBarra" max="100" aria-label="Andamento do envio"></progress>
+      <p id="envioTexto" role="status">Preparando os arquivos…</p>
+      <p class="cronometro" id="envioTempo" aria-hidden="true"></p>
     </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyRVR30wzrbpBcLpnvvJFIc2VK7y27XHHnRGkhOOnBV9JyNXETf5Pv1h8A27VkAPOiwiw/exec";
-    const MAX_FILE_SIZE_MB = 10;
-    const ACCEPTED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
-    const INSCRIPTION_START = new Date("2026-04-20T00:00:00-04:00");
-    const INSCRIPTION_END = new Date("2026-04-24T23:59:59-04:00");
-    const TEST_MODE = new URLSearchParams(window.location.search).get("modo_teste") === "1"
-      || new URLSearchParams(window.location.search).get("teste") === "1";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzFZyTDbhGZaqsKVRjMV7d2cyE1x9RH-G2ehZjbgr6giDMlAzrcv7iZwsGAD_lbZ8J2rg/exec";
 
-    const DRAFT_KEY = "pss_ct_2026_draft_v2";
-    const DB_NAME = "pss_ct_2026_db";
-    const DB_STORE = "draft_files";
-
-    const state = {
-      files: {
-        selfie: null,
-        rg: null,
-        cpf: null,
-        comprovante_residencia: null,
-        certificado_escolaridade: null,
-        certidoes_negativas: null,
-      },
-      existingRegistration: null,
-      cpfLookupTimer: null,
-      cpfLookupValue: "",
-      documentDeliveryOption: "upload",
-      sending: false,
-      lastReceipt: null
+    /* ------------------------------------------------------------------ */
+    /* Constantes                                                          */
+    /* ------------------------------------------------------------------ */
+    const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    const JSPDF_SRI = "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==";
+    const CHAVE_RASCUNHO = "pss_ct_2026_rascunho_v3";
+    const CHAVE_ANTIGA = "pss_ct_2026_draft_v2";
+    const BANCO_ANTIGO = "pss_ct_2026_db";
+    const RASCUNHO_VALIDADE_MS = 24 * 60 * 60 * 1000;
+    const LADO_MAXIMO_PX = 1600;
+    const TEMPO_LIMITE_ENVIO_MS = 3 * 60 * 1000;
+    const TEMPO_LIMITE_CONSULTA_MS = 30 * 1000;
+    const LIMITES_PADRAO = {
+      maxArquivoBytes: 5 * 1024 * 1024,
+      maxTotalBytes: 20 * 1024 * 1024,
+      tiposAceitos: ["application/pdf", "image/jpeg", "image/png"]
     };
+    const ARQUIVOS = [
+      { campo: "selfie", rotulo: "Selfie obrigatória (JPG ou PNG)", soImagem: true, capture: "user", nome: "Selfie" },
+      { campo: "rg", rotulo: "Documento de RG", nome: "RG" },
+      { campo: "cpf", rotulo: "Documento de CPF", nome: "CPF" },
+      { campo: "comprovante_residencia", rotulo: "Comprovante de residência", nome: "Comprovante de residência" },
+      { campo: "certificado_escolaridade", rotulo: "Certificado de escolaridade", nome: "Certificado de escolaridade" },
+      { campo: "certidoes_negativas", rotulo: "Antecedentes criminais", nome: "Antecedentes criminais" }
+    ];
+    const CAMPOS_TEXTO_RASCUNHO = [
+      "nomeCompleto", "cpf", "rg", "dataNascimento", "estadoCivil", "email", "redeSocial", "telefone",
+      "endereco", "bairro", "escolaridade", "situacaoSuplenciaAnterior", "classificacaoAnterior", "observacoes"
+    ];
 
-    const el = (id) => document.getElementById(id);
+    const $ = (id) => document.getElementById(id);
 
-    const form = el("inscricaoForm");
-    const globalError = el("globalError");
-    const existingBox = el("existingBox");
-    const replaceModal = el("replaceModal");
-    const replaceInfo = el("replaceInfo");
-    const successScreen = el("successScreen");
-    const formScreen = el("formScreen");
-    const selectedFilesCount = el("selectedFilesCount");
-    const submitBtn = el("submitBtn");
-    const periodNotice = el("periodNotice");
-    const draftNotice = el("draftNotice");
-    const uploadSection = el("uploadSection");
+    const estado = {
+      aberto: false,
+      modoTeste: false,
+      situacao: null,
+      periodo: null,
+      limites: LIMITES_PADRAO,
+      offsetRelogio: 0,
+      arquivos: {},
+      tokens: {},
+      processando: 0,
+      enviando: false,
+      entrega: "upload",
+      cpfSeq: 0,
+      cpfTimer: null,
+      cpfExiste: false,
+      comprovante: null,
+      jspdfPromessa: null,
+      statusTimer: null,
+      statusVerificadoEm: 0,
+      rascunhoTimer: null,
+      jspdfAgendado: false
+    };
+    ARQUIVOS.forEach((a) => { estado.arquivos[a.campo] = null; estado.tokens[a.campo] = 0; });
 
-    function isPeriodOpen() {
-      if (TEST_MODE) return true;
-      const now = new Date();
-      return now >= INSCRIPTION_START && now <= INSCRIPTION_END;
+    /* ------------------------------------------------------------------ */
+    /* Utilitários                                                         */
+    /* ------------------------------------------------------------------ */
+    function soDigitos(v) { return String(v || "").replace(/\D/g, ""); }
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function mascaraCpf(v) {
+      const d = soDigitos(v).slice(0, 11);
+      return d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1-$2");
+    }
+    function mascaraTelefone(v) {
+      const d = soDigitos(v).slice(0, 11);
+      if (d.length <= 10) return d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2");
+      return d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2");
     }
 
-    function applyPeriodState() {
-      if (TEST_MODE) {
-        periodNotice.className = "notice ok";
-        periodNotice.innerHTML = "Modo de teste ativado. O sistema está liberado fora do período oficial apenas para validação.";
-        return;
+    function cpfValido(valor) {
+      const c = soDigitos(valor);
+      if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+      for (let t = 9; t < 11; t++) {
+        let soma = 0;
+        for (let i = 0; i < t; i++) soma += Number(c[i]) * (t + 1 - i);
+        const dv = ((soma * 10) % 11) % 10;
+        if (dv !== Number(c[t])) return false;
       }
-
-      if (!isPeriodOpen()) {
-        submitBtn.disabled = true;
-        periodNotice.className = "notice error";
-        periodNotice.innerHTML = "As inscrições estão fora do período permitido.";
-      }
+      return true;
     }
 
-    function setGlobalError(message) {
-      if (!message) {
-        globalError.classList.add("hidden");
-        globalError.textContent = "";
-        return;
-      }
-      globalError.classList.remove("hidden");
-      globalError.textContent = message;
-      setTimeout(() => {
-        globalError.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 50);
+    function emailValido(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e).trim()); }
+    function redeSocialValida(v) {
+      const n = String(v || "").trim().toLowerCase();
+      return ["instagram.com/", "facebook.com/", "instagr.am/", "fb.com/", "fb.me/"].some((p) => n.includes(p));
     }
 
-    function setDraftNotice(message) {
-      if (!message) {
-        draftNotice.classList.add("hidden");
-        draftNotice.textContent = "";
-        return;
-      }
-      draftNotice.classList.remove("hidden");
-      draftNotice.textContent = message;
+    function tamanhoLegivel(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " MB";
+      return Math.max(1, Math.round(bytes / 1024)).toLocaleString("pt-BR") + " KB";
     }
 
-    function clearErrors() {
-      document.querySelectorAll("small[data-error-for]").forEach((node) => {
-        node.textContent = "";
+    function agoraServidor() { return new Date(Date.now() + estado.offsetRelogio); }
+
+    function partesManaus(instante) {
+      const t = instante instanceof Date ? instante.getTime() : Date.parse(instante);
+      if (Number.isNaN(t)) return null;
+      try {
+        const f = new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Manaus", year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        });
+        const o = {};
+        f.formatToParts(new Date(t)).forEach((p) => { o[p.type] = p.value; });
+        return { a: o.year, m: o.month, d: o.day, h: o.hour, mi: o.minute };
+      } catch (e) {
+        const x = new Date(t - 4 * 3600 * 1000); /* Manaus é UTC-4 fixo */
+        return { a: String(x.getUTCFullYear()), m: pad2(x.getUTCMonth() + 1), d: pad2(x.getUTCDate()), h: pad2(x.getUTCHours()), mi: pad2(x.getUTCMinutes()) };
+      }
+    }
+    /* "2026-12-17" ou ISO completo -> "17/12/2026" */
+    function textoData(valor) {
+      if (!valor) return "";
+      const s = String(valor);
+      const so = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      if (so) return so[3] + "/" + so[2] + "/" + so[1];
+      const p = partesManaus(s);
+      return p ? p.d + "/" + p.m + "/" + p.a : "";
+    }
+    /* ISO completo -> "17/12/2026 às 23h59" */
+    function textoDataHora(iso) {
+      if (!iso) return "";
+      const p = partesManaus(iso);
+      return p ? p.d + "/" + p.m + "/" + p.a + " às " + p.h + "h" + p.mi : "";
+    }
+    function textoDataBr(aaaammdd) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(aaaammdd || "");
+      return m ? m[3] + "/" + m[2] + "/" + m[1] : (aaaammdd || "");
+    }
+
+    function calcularIdade(aaaammdd) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(aaaammdd || "");
+      if (!m) return "";
+      const hoje = partesManaus(agoraServidor());
+      if (!hoje) return "";
+      let idade = Number(hoje.a) - Number(m[1]);
+      const dm = Number(hoje.m) - Number(m[2]);
+      if (dm < 0 || (dm === 0 && Number(hoje.d) < Number(m[3]))) idade--;
+      return idade >= 0 && idade < 130 ? String(idade) : "";
+    }
+    function dataNoFuturo(aaaammdd) {
+      const hoje = partesManaus(agoraServidor());
+      if (!hoje) return false;
+      return aaaammdd > hoje.a + "-" + hoje.m + "-" + hoje.d;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Comunicação com o sistema (nunca lança; devolve o tipo do resultado) */
+    /* ------------------------------------------------------------------ */
+    function chamar(metodo, corpo, opcoes) {
+      opcoes = opcoes || {};
+      return new Promise((resolve) => {
+        let xhr;
+        try {
+          xhr = new XMLHttpRequest();
+          const url = metodo === "GET"
+            ? API_URL + (API_URL.indexOf("?") < 0 ? "?" : "&") + "action=status&_t=" + Date.now()
+            : API_URL;
+          xhr.open(metodo, url, true);
+        } catch (e) { resolve({ tipo: "rede" }); return; }
+        xhr.timeout = opcoes.tempoLimite || TEMPO_LIMITE_CONSULTA_MS;
+        if (metodo === "POST") xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+        xhr.onload = function () {
+          let j = null;
+          try { j = JSON.parse(xhr.responseText); } catch (e) { j = null; }
+          if (j && typeof j === "object") resolve({ tipo: "ok", json: j });
+          else resolve({ tipo: "invalida" });
+        };
+        xhr.onerror = xhr.ontimeout = xhr.onabort = function () { resolve({ tipo: "rede" }); };
+        /* ATENÇÃO: NÃO registrar xhr.upload.onprogress aqui. Ouvinte de envio transforma o pedido em
+           "não simples" e o navegador manda uma consulta prévia (OPTIONS) que o Google não responde:
+           o envio inteiro falharia. Por isso o andamento é só "enviando" + tempo decorrido. */
+        try { xhr.send(metodo === "POST" ? JSON.stringify(corpo) : null); } catch (e) { resolve({ tipo: "rede" }); }
       });
-      setGlobalError("");
     }
 
-    function setFieldError(key, message) {
-      const node = document.querySelector(`small[data-error-for="${key}"]`);
-      if (node) node.textContent = message;
+    /* ------------------------------------------------------------------ */
+    /* Status do período                                                   */
+    /* ------------------------------------------------------------------ */
+    function mostrarStatus(classe, titulo, texto, comBotao, carregando) {
+      const cartao = $("cartaoStatus");
+      cartao.className = "status " + classe;
+      $("statusTitulo").textContent = titulo;
+      $("statusTexto").textContent = texto || "";
+      $("statusGiro").hidden = !carregando;
+      $("statusRetry").hidden = !comBotao;
     }
 
-    function onlyDigits(value) {
-      return String(value || "").replace(/\D/g, "");
-    }
-
-    function maskCpf(value) {
-      const v = onlyDigits(value).slice(0, 11);
-      return v
-        .replace(/^(\d{3})(\d)/, "$1.$2")
-        .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
-        .replace(/\.(\d{3})(\d)/, ".$1-$2");
-    }
-
-    function maskPhone(value) {
-      const v = onlyDigits(value).slice(0, 11);
-      if (v.length <= 10) {
-        return v
-          .replace(/^(\d{2})(\d)/, "($1) $2")
-          .replace(/(\d{4})(\d)/, "$1-$2");
+    function interpretarStatus(r) {
+      if (r.tipo !== "ok" || r.json.ok !== true) return null;
+      const p = r.json.periodo;
+      if (!p || typeof p !== "object") return null;
+      if (["antes", "aberto", "encerrado", "indisponivel"].indexOf(p.situacao) < 0) return null;
+      const modoTeste = p.modoTeste === true;
+      const aberto = p.aberto === true && (p.situacao === "aberto" || modoTeste);
+      let limites = LIMITES_PADRAO;
+      const l = r.json.limites;
+      if (l && Number(l.maxArquivoBytes) > 0 && Number(l.maxTotalBytes) > 0) {
+        limites = {
+          maxArquivoBytes: Number(l.maxArquivoBytes),
+          maxTotalBytes: Number(l.maxTotalBytes),
+          tiposAceitos: Array.isArray(l.tiposAceitos) && l.tiposAceitos.length ? l.tiposAceitos.map(String) : LIMITES_PADRAO.tiposAceitos
+        };
       }
-      return v
-        .replace(/^(\d{2})(\d)/, "($1) $2")
-        .replace(/(\d{5})(\d)/, "$1-$2");
+      const agora = Date.parse(r.json.agora);
+      return { periodo: p, situacao: p.situacao, aberto: aberto, modoTeste: modoTeste, limites: limites, offset: Number.isNaN(agora) ? null : agora - Date.now() };
     }
 
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
-    }
-
-    function isValidSocialProfile(value) {
-      const normalized = String(value || "").trim().toLowerCase();
-      return normalized.includes("instagram.com/") || normalized.includes("facebook.com/");
-    }
-
-    function calculateAge(dateString) {
-      if (!dateString) return "";
-      const birth = new Date(`${dateString}T00:00:00`);
-      if (Number.isNaN(birth.getTime())) return "";
-
-      const today = new Date();
-      let age = today.getFullYear() - birth.getFullYear();
-      const monthDiff = today.getMonth() - birth.getMonth();
-
-      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-        age--;
+    function aplicarStatus(s) {
+      /* s = null significa: não deu para consultar (fechado) */
+      const estavaAberto = estado.aberto;
+      clearTimeout(estado.statusTimer);
+      if (!s) {
+        estado.aberto = false; estado.situacao = "erro"; estado.modoTeste = false;
+        mostrarStatus("status-erro", "Sem conexão com o sistema",
+          "Não conseguimos falar com o sistema de inscrições agora. Verifique sua internet e tente de novo. Enquanto isso, o formulário fica bloqueado.", true, false);
+      } else {
+        estado.periodo = s.periodo; estado.situacao = s.situacao; estado.aberto = s.aberto;
+        estado.modoTeste = s.modoTeste; estado.limites = s.limites;
+        if (s.offset !== null) estado.offsetRelogio = s.offset;
+        const p = s.periodo;
+        const inicio = textoDataHora(p.inicio);
+        const fim = textoDataHora(p.fim);
+        if (s.aberto) {
+          mostrarStatus("status-aberto", "Inscrições abertas",
+            fim ? "Você pode se inscrever até " + fim + " (horário de Manaus)." : "As inscrições estão abertas.", false, false);
+        } else if (s.situacao === "antes") {
+          mostrarStatus("status-antes", "As inscrições ainda não começaram",
+            (inicio ? "Elas começam em " + inicio + " (horário de Manaus)" : "Elas ainda vão começar") +
+            (fim ? " e vão até " + fim + "." : ".") + " Esta página confere sozinha; você também pode voltar mais tarde.", false, false);
+        } else if (s.situacao === "encerrado") {
+          mostrarStatus("status-encerrado", "Inscrições encerradas",
+            fim ? "O prazo terminou em " + fim + " (horário de Manaus). Não é mais possível se inscrever." : "O prazo de inscrições terminou. Não é mais possível se inscrever.", false, false);
+        } else {
+          mostrarStatus("status-indisponivel", "Sistema de inscrições indisponível no momento",
+            "Não conseguimos confirmar o período de inscrições. Tente novamente mais tarde ou procure a Secretaria Executiva do CMDCA.", true, false);
+        }
       }
+      estado.statusVerificadoEm = Date.now();
 
-      return age >= 0 ? String(age) : "";
-    }
+      $("faixaTeste").hidden = !estado.modoTeste;
+      $("telaForm").hidden = !(estado.aberto || estado.situacao === "antes");
+      $("campos").disabled = !estado.aberto || estado.enviando;
 
-    function updateSelectedFilesCount() {
-      if (state.documentDeliveryOption === "physical") {
-        selectedFilesCount.textContent = "dispensado";
-        return;
+      const prazo = estado.periodo && estado.periodo.entregaDocumentosAte ? textoData(estado.periodo.entregaDocumentosAte) : "";
+      $("prazoEntregaData").textContent = prazo;
+      $("prazoEntregaForm").hidden = !prazo;
+      aplicarLimitesNaTela();
+
+      if (estado.situacao === "antes") {
+        estado.statusTimer = setTimeout(() => atualizarStatus(true), 60000 + Math.random() * 15000);
       }
-      const total = Object.entries(state.files)
-        .filter(([key, file]) => key !== "selfie" && !!file)
-        .length;
-      selectedFilesCount.textContent = String(total);
-    }
-
-    function updateFileUI(field, file) {
-      el(`name_${field}`).textContent = file ? file.name : "";
-      el(`progress_${field}`).style.width = file ? "100%" : "0%";
-      updateSelectedFilesCount();
-    }
-
-    function validateFile(field, file) {
-      if (!file) return "Documento obrigatório.";
-      if (field === "selfie" && !["image/jpeg", "image/png"].includes(file.type)) {
-        return "A selfie deve ser enviada em JPG, JPEG ou PNG.";
+      if (estado.aberto && !estavaAberto) {
+        agendarCarregamentoJsPdf();
+        if (cpfValido($("cpf").value)) consultarCpfAgora();
       }
-      if (!ACCEPTED_TYPES.includes(file.type)) return "Tipo inválido. Envie PDF, JPG, JPEG ou PNG.";
-      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) return `Arquivo acima de ${MAX_FILE_SIZE_MB}MB.`;
+      if (!estado.aberto) {
+        estado.cpfSeq++;
+        $("dica-cpf").hidden = true;
+      }
+    }
+
+    async function atualizarStatus(silencioso) {
+      if (estado.enviando) return;
+      if (!silencioso) mostrarStatus("status-carregando", "Verificando o período de inscrições…", "Aguarde um instante.", false, true);
+      const r = await chamar("GET", null, { tempoLimite: 20000 });
+      aplicarStatus(interpretarStatus(r));
+    }
+
+    function aplicarLimitesNaTela() {
+      const l = estado.limites;
+      $("dicaLimites").textContent =
+        "Fotos são reduzidas automaticamente neste aparelho antes do envio. Aceitamos PDF, JPG ou PNG, com até " +
+        tamanhoLegivel(l.maxArquivoBytes) + " por arquivo e " + tamanhoLegivel(l.maxTotalBytes) + " no total.";
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Erros de campo                                                      */
+    /* ------------------------------------------------------------------ */
+    function elementoDoCampo(chave) {
+      if (chave.indexOf("arq_") === 0) return $("file_" + chave.slice(4));
+      if (chave === "entrega") return $("documentOptionUpload");
+      if (chave === "arquivosTotal") return $("erro-arquivosTotal");
+      return $(chave);
+    }
+    function marcarErro(chave, mensagem) {
+      const msg = $("erro-" + chave);
+      if (msg) msg.textContent = mensagem || "";
+      const campo = elementoDoCampo(chave);
+      if (campo && campo.tagName !== "SMALL") {
+        if (mensagem) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid");
+      }
+    }
+    function limparErros() {
+      document.querySelectorAll("small.erro").forEach((n) => { n.textContent = ""; });
+      document.querySelectorAll("[aria-invalid]").forEach((n) => n.removeAttribute("aria-invalid"));
+      $("resumoErros").textContent = "";
+    }
+    function mostrarAviso(texto, opcoes) {
+      opcoes = opcoes || {};
+      const caixa = $("avisoEnvio");
+      caixa.className = "aviso " + (opcoes.info ? "aviso-info" : "aviso-erro");
+      caixa.setAttribute("role", "alert");
+      $("avisoEnvioTexto").textContent = texto;
+      const botao = $("avisoEnvioAcao");
+      botao.hidden = !opcoes.acao;
+      botao.textContent = opcoes.acao ? opcoes.acao.rotulo : "";
+      botao.onclick = opcoes.acao ? opcoes.acao.fazer : null;
+      caixa.hidden = false;
+      caixa.scrollIntoView({ block: "center", behavior: "smooth" });
+      caixa.focus({ preventScroll: true });
+    }
+    function esconderAviso() { $("avisoEnvio").hidden = true; $("avisoEnvioTexto").textContent = ""; }
+
+    /* ------------------------------------------------------------------ */
+    /* Arquivos                                                            */
+    /* ------------------------------------------------------------------ */
+    function criarCartoesDeArquivo() {
+      ARQUIVOS.forEach((a) => {
+        const cartao = document.createElement("div");
+        cartao.className = "cartao-arq";
+
+        const rotulo = document.createElement("label");
+        rotulo.className = "rotulo-arq";
+        rotulo.htmlFor = "file_" + a.campo;
+        rotulo.textContent = a.rotulo;
+
+        const entrada = document.createElement("input");
+        entrada.type = "file";
+        entrada.id = "file_" + a.campo;
+        entrada.accept = a.soImagem ? ".jpg,.jpeg,.png,image/jpeg,image/png" : ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png";
+        if (a.capture) entrada.setAttribute("capture", a.capture);
+        entrada.setAttribute("aria-describedby", "st_" + a.campo + " erro-arq_" + a.campo);
+        if (a.campo !== "selfie") entrada.setAttribute("aria-required", "true");
+
+        const status = document.createElement("p");
+        status.className = "arq-status";
+        status.id = "st_" + a.campo;
+
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "arq-remover";
+        remover.id = "rm_" + a.campo;
+        remover.textContent = "Remover este arquivo";
+        remover.hidden = true;
+        remover.setAttribute("aria-label", "Remover o arquivo de " + a.nome);
+
+        const erro = document.createElement("small");
+        erro.className = "erro";
+        erro.id = "erro-arq_" + a.campo;
+
+        cartao.append(rotulo, entrada, status, remover, erro);
+        (a.campo === "selfie" ? $("slotSelfie") : $("slotDocs")).appendChild(cartao);
+
+        entrada.addEventListener("change", () => aoEscolherArquivo(a, entrada));
+        remover.addEventListener("click", () => {
+          entrada.value = "";
+          estado.tokens[a.campo]++;
+          estado.arquivos[a.campo] = null;
+          definirStatusArquivo(a.campo, "", false);
+          marcarErro("arq_" + a.campo, "");
+          atualizarContagem();
+          entrada.focus();
+        });
+      });
+    }
+
+    function definirStatusArquivo(campo, texto, ok) {
+      const s = $("st_" + campo);
+      s.textContent = texto;
+      s.className = "arq-status" + (ok ? " ok" : "");
+      $("rm_" + campo).hidden = !ok;
+    }
+
+    function tipoDoArquivo(f) {
+      const t = (f.type || "").toLowerCase();
+      if (t === "image/jpg" || t === "image/pjpeg") return "image/jpeg";
+      if (t) return t;
+      const n = (f.name || "").toLowerCase();
+      if (n.endsWith(".pdf")) return "application/pdf";
+      if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
+      if (n.endsWith(".png")) return "image/png";
       return "";
     }
 
-    function readFileAsBase64(file) {
+    function carregarImagem(arquivo) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result !== "string") {
-            reject(new Error("Erro ao converter arquivo."));
-            return;
+        const url = URL.createObjectURL(arquivo);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("imagem")); };
+        img.src = url;
+      });
+    }
+    function canvasParaJpeg(canvas, qualidade) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("canvas"))), "image/jpeg", qualidade);
+      });
+    }
+    /* Reduz no aparelho: lado maior até 1600 px, JPEG, respeitando a orientação da foto
+       (o navegador aplica a orientação ao desenhar a imagem no canvas). */
+    async function reduzirImagem(arquivo, limiteBytes) {
+      const img = await carregarImagem(arquivo);
+      const largura0 = img.naturalWidth, altura0 = img.naturalHeight;
+      if (!largura0 || !altura0) throw new Error("imagem");
+      let lado = LADO_MAXIMO_PX;
+      const qualidades = [0.85, 0.72, 0.6, 0.5];
+      let ultimo = null;
+      for (let i = 0; i < qualidades.length; i++) {
+        const escala = Math.min(1, lado / Math.max(largura0, altura0));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(largura0 * escala));
+        canvas.height = Math.max(1, Math.round(altura0 * escala));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ultimo = await canvasParaJpeg(canvas, qualidades[i]);
+        canvas.width = canvas.height = 0;
+        if (ultimo.size <= limiteBytes) break;
+        lado = Math.round(lado * 0.8);
+      }
+      return ultimo;
+    }
+    function nomeJpeg(nome) {
+      const base = String(nome || "foto").replace(/\.[^.]+$/, "") || "foto";
+      return base + ".jpg";
+    }
+
+    async function aoEscolherArquivo(cfg, entrada) {
+      const campo = cfg.campo;
+      const arquivo = entrada.files && entrada.files[0];
+      const token = ++estado.tokens[campo];
+      estado.arquivos[campo] = null;
+      marcarErro("arq_" + campo, "");
+      marcarErro("arquivosTotal", "");
+      if (!arquivo) { definirStatusArquivo(campo, "", false); atualizarContagem(); return; }
+
+      const tipo = tipoDoArquivo(arquivo);
+      const aceitos = estado.limites.tiposAceitos;
+      if (!tipo || aceitos.indexOf(tipo) < 0 || (cfg.soImagem && tipo === "application/pdf")) {
+        entrada.value = "";
+        definirStatusArquivo(campo, "", false);
+        marcarErro("arq_" + campo, cfg.soImagem
+          ? "A selfie deve ser uma foto em JPG ou PNG."
+          : "Este tipo de arquivo não é aceito. Envie PDF, JPG ou PNG.");
+        atualizarContagem();
+        return;
+      }
+
+      estado.processando++;
+      definirStatusArquivo(campo, "Preparando o arquivo…", false);
+      atualizarContagem();
+      try {
+        const limite = estado.limites.maxArquivoBytes;
+        let item;
+        if (tipo === "application/pdf") {
+          item = { blob: arquivo, nome: arquivo.name || "documento.pdf", tipo: tipo, tamanho: arquivo.size, reduzida: false };
+        } else {
+          try {
+            const blob = await reduzirImagem(arquivo, limite);
+            item = { blob: blob, nome: nomeJpeg(arquivo.name), tipo: "image/jpeg", tamanho: blob.size, reduzida: true };
+          } catch (e) {
+            /* Não deu para reduzir (aparelho antigo/memória): manda a original se couber. */
+            item = { blob: arquivo, nome: arquivo.name || "foto", tipo: tipo, tamanho: arquivo.size, reduzida: false };
           }
-          resolve(reader.result.split(",")[1]);
+        }
+        if (token !== estado.tokens[campo]) return;
+        if (item.tamanho > limite) {
+          entrada.value = "";
+          definirStatusArquivo(campo, "", false);
+          marcarErro("arq_" + campo, item.tipo === "application/pdf"
+            ? "O PDF \"" + item.nome + "\" tem " + tamanhoLegivel(item.tamanho) + " e o limite é " + tamanhoLegivel(limite) + " por arquivo. Envie um PDF mais leve (por exemplo, digitalize com qualidade menor)."
+            : "A foto \"" + item.nome + "\" ficou grande demais (" + tamanhoLegivel(item.tamanho) + "; o limite é " + tamanhoLegivel(limite) + "). Tire outra foto ou escolha uma imagem menor.");
+          return;
+        }
+        estado.arquivos[campo] = item;
+        definirStatusArquivo(campo, item.nome + " (" + tamanhoLegivel(item.tamanho) + (item.reduzida ? ", reduzida para o envio" : "") + ")", true);
+      } finally {
+        estado.processando--;
+        atualizarContagem();
+      }
+    }
+
+    function arquivosParaEnviar() {
+      const lista = [];
+      ARQUIVOS.forEach((a) => {
+        if (estado.entrega === "physical" && a.campo !== "selfie") return;
+        if (estado.arquivos[a.campo]) lista.push({ cfg: a, item: estado.arquivos[a.campo] });
+      });
+      return lista;
+    }
+    function totalBytes() { return arquivosParaEnviar().reduce((s, x) => s + x.item.tamanho, 0); }
+
+    function atualizarContagem() {
+      const badge = $("contagemArquivos");
+      if (estado.entrega === "physical") {
+        badge.textContent = "Entrega na Secretaria";
+      } else {
+        const n = ARQUIVOS.filter((a) => a.campo !== "selfie" && estado.arquivos[a.campo]).length;
+        badge.textContent = "";
+        const span = document.createElement("span");
+        span.id = "selectedFilesCount";
+        span.textContent = String(n);
+        badge.append(span, document.createTextNode("/5 enviados"));
+      }
+      const total = totalBytes();
+      if (total > estado.limites.maxTotalBytes) {
+        marcarErro("arquivosTotal", mensagemTotal(total));
+      } else if ($("erro-arquivosTotal").textContent) {
+        marcarErro("arquivosTotal", "");
+      }
+    }
+    function mensagemTotal(total) {
+      return "O total dos arquivos é " + tamanhoLegivel(total) + " e o limite é " + tamanhoLegivel(estado.limites.maxTotalBytes) +
+        ". Troque algum arquivo por outro menor (foto com menos qualidade ou PDF mais leve).";
+    }
+
+    function aplicarEntrega() {
+      estado.entrega = $("documentOptionPhysical").checked ? "physical" : "upload";
+      $("grupoDocs").disabled = estado.entrega === "physical";
+      if (estado.entrega === "physical") {
+        ARQUIVOS.forEach((a) => { if (a.campo !== "selfie") marcarErro("arq_" + a.campo, ""); });
+      }
+      atualizarContagem();
+    }
+
+    function lerComoBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          if (typeof r.result !== "string") { reject(new Error("leitura")); return; }
+          resolve(r.result.slice(r.result.indexOf(",") + 1));
         };
-        reader.onerror = () => reject(new Error("Erro ao ler arquivo."));
-        reader.readAsDataURL(file);
+        r.onerror = () => reject(new Error("leitura"));
+        r.readAsDataURL(blob);
       });
     }
 
-    function showExistingRegistration(data) {
-      state.existingRegistration = data;
-      existingBox.classList.remove("hidden");
-      existingBox.innerHTML = `
-        <strong>Inscrição já localizada para este CPF.</strong><br>
-        <strong>Protocolo:</strong> ${data.protocolo}<br>
-        <strong>Candidato:</strong> ${data.nomeCompleto}<br>
-        <strong>Data:</strong> ${data.dataHora}
-      `;
-    }
-
-    function hideExistingRegistration() {
-      state.existingRegistration = null;
-      existingBox.classList.add("hidden");
-      existingBox.innerHTML = "";
-    }
-
-    function collectFormData() {
+    /* ------------------------------------------------------------------ */
+    /* Coleta e validação                                                  */
+    /* ------------------------------------------------------------------ */
+    function valor(id) { return $(id).value.trim(); }
+    function coletar() {
       return {
-        nomeCompleto: el("nomeCompleto").value.trim(),
-        cpf: onlyDigits(el("cpf").value),
-        rg: el("rg").value.trim(),
-        dataNascimento: el("dataNascimento").value,
-        idadeDeclarada: el("idadeDeclarada").value.trim(),
-        estadoCivil: el("estadoCivil").value.trim(),
-        email: el("email").value.trim(),
-        redeSocial: el("redeSocial").value.trim(),
-        telefone: onlyDigits(el("telefone").value),
-        endereco: el("endereco").value.trim(),
-        bairro: el("bairro").value.trim(),
-        escolaridade: el("escolaridade").value,
-        participouProcessoAnterior: el("participouProcessoAnterior").checked,
-        classificacaoAnterior: el("classificacaoAnterior").value.trim(),
-        situacaoSuplenciaAnterior: el("situacaoSuplenciaAnterior").value,
-        declaraDisponibilidade: el("declaraDisponibilidade").checked,
-        declaraNovaManifestacao: el("declaraNovaManifestacao").checked,
-        declaraCienciaEdital: el("declaraCienciaEdital").checked,
-        aceitaLgpd: el("aceitaLgpd").checked,
-        documentDeliveryOption: document.querySelector('input[name="documentDeliveryOption"]:checked')?.value || "upload",
-        entregarDocumentosFisicamente: document.querySelector('input[name="documentDeliveryOption"]:checked')?.value === "physical",
-        observacoes: el("observacoes").value.trim(),
-        modoTeste: TEST_MODE
+        nomeCompleto: valor("nomeCompleto"),
+        cpf: soDigitos($("cpf").value),
+        rg: valor("rg"),
+        dataNascimento: $("dataNascimento").value,
+        estadoCivil: valor("estadoCivil"),
+        email: valor("email"),
+        redeSocial: valor("redeSocial"),
+        telefone: soDigitos($("telefone").value),
+        endereco: valor("endereco"),
+        bairro: valor("bairro"),
+        escolaridade: $("escolaridade").value,
+        participouProcessoAnterior: $("participouProcessoAnterior").checked,
+        classificacaoAnterior: valor("classificacaoAnterior"),
+        situacaoSuplenciaAnterior: $("situacaoSuplenciaAnterior").value,
+        observacoes: valor("observacoes"),
+        documentDeliveryOption: estado.entrega,
+        declaraDisponibilidade: $("declaraDisponibilidade").checked,
+        declaraNovaManifestacao: $("declaraNovaManifestacao").checked,
+        declaraCienciaEdital: $("declaraCienciaEdital").checked,
+        aceitaLgpd: $("aceitaLgpd").checked
       };
     }
 
-    function validateFormData(data) {
-      clearErrors();
-      let hasError = false;
-
-      if (!isPeriodOpen()) {
-        setGlobalError("As inscrições estão fora do período permitido.");
-        hasError = true;
+    function validar(d) {
+      const erros = [];
+      const add = (chave, msg) => erros.push({ chave: chave, msg: msg });
+      if (!d.nomeCompleto) add("nomeCompleto", "Informe seu nome completo.");
+      else if (d.nomeCompleto.split(/\s+/).length < 2) add("nomeCompleto", "Informe o nome completo, com sobrenome.");
+      if (!estado.arquivos.selfie) add("arq_selfie", "Anexe a sua selfie (JPG ou PNG).");
+      if (d.cpf.length !== 11) add("cpf", "Informe os 11 números do CPF.");
+      else if (!cpfValido(d.cpf)) add("cpf", "CPF inválido. Confira os números digitados.");
+      if (!d.rg) add("rg", "Informe o número do RG.");
+      if (!d.dataNascimento) add("dataNascimento", "Informe a data de nascimento.");
+      else if (!/^\d{4}-\d{2}-\d{2}$/.test(d.dataNascimento) || d.dataNascimento < "1900-01-01" || dataNoFuturo(d.dataNascimento)) {
+        add("dataNascimento", "Data de nascimento inválida. Confira o dia, o mês e o ano.");
       }
+      if (!d.estadoCivil) add("estadoCivil", "Informe o estado civil.");
+      if (!emailValido(d.email)) add("email", "Informe um e-mail válido, por exemplo nome@exemplo.com.");
+      if (!redeSocialValida(d.redeSocial)) add("redeSocial", "Informe o link do seu perfil no Instagram ou no Facebook (instagram.com/... ou facebook.com/...).");
+      if (d.telefone.length < 10 || d.telefone.length > 11) add("telefone", "Informe o telefone com DDD, por exemplo (97) 99999-9999.");
+      if (!d.endereco) add("endereco", "Informe o endereço.");
+      if (!d.bairro) add("bairro", "Informe o bairro.");
+      if (!d.escolaridade) add("escolaridade", "Escolha a escolaridade.");
+      if (!d.situacaoSuplenciaAnterior) add("situacaoSuplenciaAnterior", "Escolha a situação de suplência anterior.");
 
-      if (!data.nomeCompleto) { setFieldError("nomeCompleto", "Campo obrigatório."); hasError = true; }
-      if (data.cpf.length !== 11) { setFieldError("cpf", "CPF inválido."); hasError = true; }
-      if (!data.rg) { setFieldError("rg", "Campo obrigatório."); hasError = true; }
-      if (!data.dataNascimento) { setFieldError("dataNascimento", "Campo obrigatório."); hasError = true; }
-      if (!data.idadeDeclarada) { setFieldError("idadeDeclarada", "Campo obrigatório."); hasError = true; }
-      if (!data.estadoCivil) { setFieldError("estadoCivil", "Campo obrigatório."); hasError = true; }
-      if (!isValidEmail(data.email)) { setFieldError("email", "E-mail inválido."); hasError = true; }
-      if (!isValidSocialProfile(data.redeSocial)) { setFieldError("redeSocial", "Informe um link válido de Instagram ou Facebook."); hasError = true; }
-      if (data.telefone.length < 10) { setFieldError("telefone", "Telefone inválido."); hasError = true; }
-      if (!data.endereco) { setFieldError("endereco", "Campo obrigatório."); hasError = true; }
-      if (!data.bairro) { setFieldError("bairro", "Campo obrigatório."); hasError = true; }
-      if (!data.escolaridade) { setFieldError("escolaridade", "Campo obrigatório."); hasError = true; }
-
-      if (!data.declaraDisponibilidade) {
-        setGlobalError("Confirme sua disponibilidade para a função.");
-        hasError = true;
+      if (d.documentDeliveryOption === "upload") {
+        ARQUIVOS.forEach((a) => {
+          if (a.campo !== "selfie" && !estado.arquivos[a.campo]) add("arq_" + a.campo, "Anexe este documento: " + a.nome + ".");
+        });
       }
+      const total = totalBytes();
+      if (total > estado.limites.maxTotalBytes) add("arquivosTotal", mensagemTotal(total));
 
-      if (!data.declaraNovaManifestacao) {
-        setGlobalError("Confirme seu interesse em participar do processo.");
-        hasError = true;
+      if (!d.declaraDisponibilidade) add("declaraDisponibilidade", "Marque esta declaração para continuar.");
+      if (!d.declaraNovaManifestacao) add("declaraNovaManifestacao", "Marque esta declaração para continuar.");
+      if (!d.declaraCienciaEdital) add("declaraCienciaEdital", "Marque esta declaração para continuar.");
+      if (!d.aceitaLgpd) add("aceitaLgpd", "Marque a autorização de tratamento de dados para continuar.");
+      return erros;
+    }
+
+    function mostrarErros(erros) {
+      limparErros();
+      erros.forEach((e) => marcarErro(e.chave, e.msg));
+      $("resumoErros").textContent = erros.length === 1
+        ? "Falta corrigir 1 item. Veja o campo marcado em vermelho."
+        : "Faltam " + erros.length + " itens para corrigir. Veja os campos marcados em vermelho.";
+      const primeiro = elementoDoCampo(erros[0].chave);
+      if (primeiro) {
+        primeiro.scrollIntoView({ block: "center", behavior: "smooth" });
+        primeiro.focus({ preventScroll: true });
       }
+    }
 
-      if (!data.declaraCienciaEdital) {
-        setGlobalError("Declare ciência do edital.");
-        hasError = true;
+    /* ------------------------------------------------------------------ */
+    /* CPF: dígitos no aparelho; consulta só se já houver inscrição        */
+    /* ------------------------------------------------------------------ */
+    function dicaCpf(texto) {
+      const n = $("dica-cpf");
+      n.textContent = texto || "";
+      n.hidden = !texto;
+    }
+    function aoDigitarCpf() {
+      const campo = $("cpf");
+      campo.value = mascaraCpf(campo.value);
+      clearTimeout(estado.cpfTimer);
+      estado.cpfSeq++;
+      estado.cpfExiste = false;
+      dicaCpf("");
+      marcarErro("cpf", "");
+      const d = soDigitos(campo.value);
+      if (d.length < 11) return;
+      if (!cpfValido(d)) { marcarErro("cpf", "CPF inválido. Confira os números digitados."); return; }
+      if (!estado.aberto) return;
+      estado.cpfTimer = setTimeout(consultarCpfAgora, 350);
+    }
+    async function consultarCpfAgora() {
+      const d = soDigitos($("cpf").value);
+      if (!cpfValido(d) || !estado.aberto) return;
+      const seq = ++estado.cpfSeq;
+      const r = await chamar("POST", { acao: "verificarCpf", cpf: d });
+      if (seq !== estado.cpfSeq) return;
+      if (r.tipo === "ok" && r.json.ok === true) {
+        estado.cpfExiste = r.json.existe === true;
+        dicaCpf(estado.cpfExiste
+          ? "Já existe uma inscrição ativa com este CPF. Se você enviar este formulário, será pedido que confirme a substituição da inscrição anterior."
+          : "");
+      } else if (r.tipo === "ok" && r.json.codigo === "FORA_DO_PERIODO") {
+        atualizarStatus(true);
+      } else {
+        dicaCpf("Não foi possível conferir agora se este CPF já tem inscrição. Você pode continuar; se já houver uma, o sistema pedirá a confirmação ao enviar.");
       }
+    }
 
-      if (!data.aceitaLgpd) {
-        setGlobalError("Aceite o termo de tratamento de dados pessoais.");
-        hasError = true;
-      }
-
-      if (!["upload", "physical"].includes(data.documentDeliveryOption)) {
-        setFieldError("documentDeliveryOption", "Escolha como os documentos serão apresentados.");
-        hasError = true;
-      }
-
-      if (data.documentDeliveryOption === "upload") {
-        const selfieValidationMessage = validateFile("selfie", state.files.selfie);
-        if (selfieValidationMessage) {
-          setFieldError("selfie_file", selfieValidationMessage);
-          hasError = true;
-        }
-
-        const fileKeys = Object.keys(state.files).filter((key) => key !== "selfie");
-        for (const key of fileKeys) {
-          const validationMessage = validateFile(key, state.files[key]);
-          if (validationMessage) {
-            setFieldError(`${key}_file`, validationMessage);
-            hasError = true;
-          }
+    /* ------------------------------------------------------------------ */
+    /* Envio                                                               */
+    /* ------------------------------------------------------------------ */
+    let temporizadorEnvio = null;
+    function abrirJanelaEnvio() {
+      $("janelaEnvio").hidden = false;
+      $("principal").inert = true;
+      $("envioBarra").removeAttribute("value");
+      $("envioTexto").textContent = "Preparando os arquivos…";
+      const inicio = Date.now();
+      $("envioTempo").textContent = "";
+      temporizadorEnvio = setInterval(() => {
+        const s = Math.round((Date.now() - inicio) / 1000);
+        $("envioTempo").textContent = "Tempo decorrido: " + Math.floor(s / 60) + " min " + pad2(s % 60) + " s";
+      }, 1000);
+      window.addEventListener("beforeunload", impedirSaida);
+      $("envioCaixa").focus();
+    }
+    function fecharJanelaEnvio() {
+      clearInterval(temporizadorEnvio);
+      $("janelaEnvio").hidden = true;
+      $("principal").inert = false;
+      window.removeEventListener("beforeunload", impedirSaida);
+    }
+    function impedirSaida(e) { e.preventDefault(); e.returnValue = ""; return ""; }
+    function falhaIncerta() {
+      mostrarAviso(
+        "A conexão falhou durante o envio e não conseguimos confirmar o resultado. Sua inscrição PODE ter sido gravada. " +
+        "Antes de enviar de novo, digite seu CPF novamente no campo CPF e confira o aviso que aparece abaixo dele: se disser que já existe uma inscrição ativa, ela provavelmente foi gravada. " +
+        "Em caso de dúvida, procure a Secretaria Executiva do CMDCA.",
+        { acao: { rotulo: "Conferir meu CPF agora", fazer: conferirCpfAposFalha } }
+      );
+    }
+    async function conferirCpfAposFalha() {
+      const d = soDigitos($("cpf").value);
+      if (!cpfValido(d)) { $("cpf").focus(); return; }
+      const botao = $("avisoEnvioAcao");
+      botao.disabled = true;
+      const r = await chamar("POST", { acao: "verificarCpf", cpf: d });
+      botao.disabled = false;
+      if (r.tipo === "ok" && r.json.ok === true) {
+        if (r.json.existe === true) {
+          mostrarAviso("Há uma inscrição ativa com este CPF. Se você acabou de enviar, ela provavelmente foi gravada e não precisa enviar de novo. Só envie outra vez se quiser substituir a inscrição anterior.", { info: true });
+        } else {
+          mostrarAviso("Não há inscrição ativa com este CPF. O envio anterior não foi gravado; você pode enviar de novo.", { info: true });
         }
       } else {
-        const selfieValidationMessage = validateFile("selfie", state.files.selfie);
-        if (selfieValidationMessage) {
-          setFieldError("selfie_file", selfieValidationMessage);
-          hasError = true;
-        }
-        Object.keys(state.files).forEach((key) => {
-          if (key !== "selfie") {
-            setFieldError(`${key}_file`, "");
-          }
-        });
+        mostrarAviso("Ainda não foi possível falar com o sistema. Verifique sua internet e tente conferir de novo antes de reenviar.", { acao: { rotulo: "Conferir meu CPF agora", fazer: conferirCpfAposFalha } });
       }
-
-      return !hasError;
     }
 
-    async function buildFilesPayload() {
-      const result = [];
-      for (const [fieldName, file] of Object.entries(state.files)) {
-        if (!file) continue;
-        if (state.documentDeliveryOption === "physical" && fieldName !== "selfie") continue;
-        result.push({
-          fieldName,
-          fileName: file.name,
-          mimeType: file.type,
-          base64: await readFileAsBase64(file)
-        });
+    async function enviar(confirmarSubstituicao) {
+      if (estado.enviando) return;
+      if (!estado.aberto) { mostrarAviso("As inscrições não estão abertas neste momento."); return; }
+      esconderAviso();
+      if (estado.processando > 0) {
+        mostrarAviso("Ainda estamos preparando uma das fotos. Aguarde um instante e envie de novo.", { info: true });
+        return;
       }
-      return result;
-    }
+      const dados = coletar();
+      const erros = validar(dados);
+      if (erros.length) { mostrarErros(erros); return; }
+      limparErros();
 
-    function formatYesNo(value) {
-      return value ? "SIM" : "NÃO";
-    }
-
-    function getUploadedFileSummary() {
-      if (state.documentDeliveryOption === "physical") {
-        return {
-          selfie: state.files.selfie ? state.files.selfie.name : "-",
-          rg: "Entrega física comprometida",
-          cpf: "Entrega física comprometida",
-          comprovante_residencia: "Entrega física comprometida",
-          certificado_escolaridade: "Entrega física comprometida",
-          certidoes_negativas: "Entrega física comprometida"
-        };
-      }
-      return {
-        selfie: state.files.selfie ? state.files.selfie.name : "-",
-        rg: state.files.rg ? state.files.rg.name : "-",
-        cpf: state.files.cpf ? state.files.cpf.name : "-",
-        comprovante_residencia: state.files.comprovante_residencia ? state.files.comprovante_residencia.name : "-",
-        certificado_escolaridade: state.files.certificado_escolaridade ? state.files.certificado_escolaridade.name : "-",
-        certidoes_negativas: state.files.certidoes_negativas ? state.files.certidoes_negativas.name : "-"
-      };
-    }
-
-    function loadImageDataUrl(src) {
-      return new Promise((resolve, reject) => {
-        fetch(src)
-          .then((response) => {
-            if (!response.ok) {
-              throw new Error("Não foi possível carregar a logo do CMDCA.");
-            }
-            return response.blob();
-          })
-          .then((blob) => {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-              if (typeof reader.result !== "string") {
-                reject(new Error("Não foi possível preparar a logo para o comprovante."));
-                return;
-              }
-              resolve(reader.result);
-            };
-            reader.onerror = () => reject(new Error("Não foi possível preparar a logo para o comprovante."));
-            reader.readAsDataURL(blob);
-          })
-          .catch(reject);
-      });
-    }
-
-    async function downloadReceiptPdf(protocol, submittedData, replaced, responseData) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF("p", "mm", "a4");
-      const filesSummary = getUploadedFileSummary();
-      let logoDataUrl = "";
-
+      estado.enviando = true;
+      $("btnEnviar").disabled = true;
+      $("campos").disabled = true;
+      abrirJanelaEnvio();
+      let resultado;
       try {
-        logoDataUrl = await loadImageDataUrl("./Logo CMDCA.png");
-      } catch (err) {
-        console.warn(err);
+        const arquivos = [];
+        for (const x of arquivosParaEnviar()) {
+          arquivos.push({ fieldName: x.cfg.campo, fileName: x.item.nome, mimeType: x.item.tipo, base64: await lerComoBase64(x.item.blob) });
+        }
+        const corpo = Object.assign({ acao: "inscrever" }, dados, { confirmarSubstituicao: confirmarSubstituicao === true, arquivos: arquivos });
+        $("envioBarra").removeAttribute("value");
+        $("envioTexto").textContent = "Enviando os dados e os arquivos. Aguarde a confirmação do sistema…";
+        resultado = await chamar("POST", corpo, { tempoLimite: TEMPO_LIMITE_ENVIO_MS });
+      } catch (e) {
+        resultado = { tipo: "local" };
       }
+      estado.enviando = false;
+      fecharJanelaEnvio();
+      $("btnEnviar").disabled = false;
+      $("campos").disabled = !estado.aberto;
 
-      const lines = [
+      if (resultado.tipo === "local") {
+        mostrarAviso("Não foi possível preparar os arquivos neste aparelho. Escolha os arquivos de novo e tente outra vez.");
+        return;
+      }
+      if (resultado.tipo !== "ok") { falhaIncerta(); return; }
+      tratarResposta(resultado.json, dados);
+    }
+
+    function tratarResposta(j, dados) {
+      if (j.ok === true && j.protocolo) {
+        mostrarSucesso(j, dados);
+        return;
+      }
+      const codigo = j.codigo;
+      const mensagem = typeof j.mensagem === "string" && j.mensagem ? j.mensagem : "";
+      if (codigo === "JA_EXISTE") { abrirModal(); return; }
+      if (codigo === "NASCIMENTO_NAO_CONFERE") {
+        marcarErro("dataNascimento", "A data de nascimento não confere com a da inscrição anterior.");
+        mostrarAviso("A data de nascimento informada não confere com a da inscrição anterior deste CPF, por isso não foi possível substituí-la. Para alterar uma inscrição já feita, procure a Secretaria Executiva do CMDCA.");
+        return;
+      }
+      if (codigo === "FORA_DO_PERIODO") {
+        mostrarAviso(mensagem || "As inscrições não estão abertas neste momento.");
+        atualizarStatus(true);
+        return;
+      }
+      if (codigo === "VALIDACAO" && typeof j.campo === "string") {
+        const chave = $("erro-" + j.campo) ? j.campo : ($("erro-arq_" + j.campo) ? "arq_" + j.campo : "");
+        if (chave) marcarErro(chave, mensagem || "Confira este campo.");
+      }
+      mostrarAviso(mensagem || "Não foi possível concluir a inscrição agora. Confira os dados e tente de novo em instantes.");
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Confirmação de substituição (janela acessível)                      */
+    /* ------------------------------------------------------------------ */
+    let focoAntesModal = null;
+    function abrirModal() {
+      focoAntesModal = document.activeElement;
+      $("modalSubst").hidden = false;
+      $("principal").inert = true;
+      $("modalConfirmar").focus();
+    }
+    function fecharModal() {
+      $("modalSubst").hidden = true;
+      $("principal").inert = false;
+      if (focoAntesModal && focoAntesModal.focus) focoAntesModal.focus();
+    }
+    function aoTeclaNoModal(e) {
+      if ($("modalSubst").hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); fecharModal(); return; }
+      if (e.key === "Tab") {
+        const a = $("modalConfirmar"), b = $("modalCancelar");
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+        else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+        else if (document.activeElement !== a && document.activeElement !== b) { e.preventDefault(); a.focus(); }
+      }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Sucesso e comprovante                                               */
+    /* ------------------------------------------------------------------ */
+    function mostrarSucesso(j, dados) {
+      const substituiu = j.substituiuAnterior === true;
+      const prazo = estado.periodo && estado.periodo.entregaDocumentosAte ? textoData(estado.periodo.entregaDocumentosAte) : "";
+      estado.comprovante = {
+        protocolo: String(j.protocolo),
+        dataHora: typeof j.dataHora === "string" ? j.dataHora : "",
+        substituiu: substituiu,
+        teste: j.teste === true,
+        dados: dados,
+        idade: $("idadeDeclarada").value,
+        arquivos: ARQUIVOS.reduce((o, a) => { o[a.campo] = estado.arquivos[a.campo] ? estado.arquivos[a.campo].nome : ""; return o; }, {}),
+        prazoEntrega: dados.documentDeliveryOption === "physical" ? prazo : ""
+      };
+      $("sucessoTitulo").textContent = substituiu ? "Inscrição substituída com sucesso" : "Inscrição enviada com sucesso";
+      $("sucessoSelo").textContent = j.teste === true ? "INSCRIÇÃO DE TESTE" : "Inscrição concluída";
+      $("sucessoCandidato").textContent = dados.nomeCompleto;
+      $("sucessoProtocolo").textContent = String(j.protocolo);
+      $("sucessoDataHora").textContent = estado.comprovante.dataHora || "-";
+      const ent = $("sucessoEntrega");
+      if (dados.documentDeliveryOption === "physical") {
+        ent.hidden = false;
+        $("sucessoEntregaTexto").textContent = "Lembre-se: você se comprometeu a entregar as cópias dos documentos na Secretaria Executiva do CMDCA" +
+          (prazo ? " até " + prazo : "") + ", sob pena de invalidar sua inscrição.";
+      } else { ent.hidden = true; }
+      $("sucessoErroPdf").hidden = true;
+
+      limparRascunho();
+      zerarFormulario();
+      $("telaForm").hidden = true;
+      $("telaSucesso").hidden = false;
+      $("cartaoStatus").hidden = true;
+      agendarCarregamentoJsPdf();
+      window.scrollTo(0, 0);
+      $("sucessoTitulo").focus();
+    }
+
+    function agendarCarregamentoJsPdf() {
+      if (estado.jspdfAgendado) return;
+      estado.jspdfAgendado = true;
+      const ir = () => { carregarJsPdf().catch(() => {}); };
+      if ("requestIdleCallback" in window) requestIdleCallback(ir, { timeout: 4000 }); else setTimeout(ir, 2000);
+    }
+    function carregarJsPdf() {
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+      if (estado.jspdfPromessa) return estado.jspdfPromessa;
+      estado.jspdfPromessa = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = JSPDF_URL;
+        s.integrity = JSPDF_SRI;
+        s.crossOrigin = "anonymous";
+        s.referrerPolicy = "no-referrer";
+        s.async = true;
+        s.onload = () => (window.jspdf && window.jspdf.jsPDF ? resolve() : reject(new Error("jspdf")));
+        s.onerror = () => { s.remove(); reject(new Error("jspdf")); };
+        document.head.appendChild(s);
+      }).catch((e) => { estado.jspdfPromessa = null; throw e; });
+      return estado.jspdfPromessa;
+    }
+
+    function logoParaPdf() {
+      try {
+        const img = $("logoCmdca");
+        if (!img.complete || !img.naturalWidth) return "";
+        const c = document.createElement("canvas");
+        c.width = 260; c.height = 260;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 260, 260);
+        const e = Math.min(260 / img.naturalWidth, 260 / img.naturalHeight);
+        const w = img.naturalWidth * e, h = img.naturalHeight * e;
+        ctx.drawImage(img, (260 - w) / 2, (260 - h) / 2, w, h);
+        return c.toDataURL("image/png");
+      } catch (e) { return ""; }
+    }
+
+    function simNao(v) { return v ? "SIM" : "NÃO"; }
+
+    async function baixarComprovante() {
+      const c = estado.comprovante;
+      if (!c) return;
+      const botao = $("btnComprovante");
+      botao.disabled = true;
+      botao.textContent = "Preparando o comprovante…";
+      $("sucessoErroPdf").hidden = true;
+      try {
+        await carregarJsPdf();
+        gerarPdf(c);
+      } catch (e) {
+        $("sucessoErroPdfTexto").textContent = "Não foi possível preparar o comprovante agora (a internet pode estar lenta). Tente de novo. Se não conseguir, tire uma captura de tela desta página, que mostra o protocolo da sua inscrição.";
+        $("sucessoErroPdf").hidden = false;
+      }
+      botao.disabled = false;
+      botao.textContent = "Baixar comprovante";
+    }
+
+    function gerarPdf(c) {
+      const jsPDF = window.jspdf.jsPDF;
+      const doc = new jsPDF("p", "mm", "a4");
+      const d = c.dados;
+      const fisico = d.documentDeliveryOption === "physical";
+      const arq = (campo) => (fisico && campo !== "selfie" ? "Entrega física comprometida" : (c.arquivos[campo] || "-"));
+      const linhas = [
         "CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA",
         "NOVA OLINDA DO NORTE – AMAZONAS",
         "Lei federal 8.069/90 – Leis Municipais nº 16/2001, nº 121/2014 e nº 644/2021",
         "",
         "COMPROVANTE DE INSCRIÇÃO",
-        "",
-        `Status da inscrição: ${replaced ? "SUBSTITUIÇÃO DE INSCRIÇÃO ANTERIOR" : "INSCRIÇÃO ENVIADA"}`,
-        `Protocolo: ${protocol || "-"}`,
-        `Data e hora do envio: ${responseData?.dataHora || "-"}`,
+        ""
+      ];
+      if (c.teste) linhas.push("*** INSCRIÇÃO DE TESTE - SEM VALIDADE ***", "");
+      linhas.push(
+        "Status da inscrição: " + (c.substituiu ? "SUBSTITUIÇÃO DE INSCRIÇÃO ANTERIOR" : "INSCRIÇÃO ENVIADA"),
+        "Protocolo: " + (c.protocolo || "-"),
+        "Data e hora do envio: " + (c.dataHora || "-"),
         "",
         "DADOS DO CANDIDATO",
-        `Nome completo: ${submittedData.nomeCompleto || "-"}`,
-        `CPF: ${maskCpf(submittedData.cpf || "")}`,
-        `RG: ${submittedData.rg || "-"}`,
-        `Data de nascimento: ${submittedData.dataNascimento || "-"}`,
-        `Idade: ${submittedData.idadeDeclarada || "-"}`,
-        `Estado civil: ${submittedData.estadoCivil || "-"}`,
-        `E-mail: ${submittedData.email || "-"}`,
-        `Rede social: ${submittedData.redeSocial || "-"}`,
-        `Telefone: ${maskPhone(submittedData.telefone || "")}`,
-        `Endereço: ${submittedData.endereco || "-"}`,
-        `Bairro: ${submittedData.bairro || "-"}`,
-        `Escolaridade: ${submittedData.escolaridade || "-"}`,
-        `Participou do processo anterior: ${formatYesNo(submittedData.participouProcessoAnterior)}`,
-        `Classificação anterior: ${submittedData.classificacaoAnterior || "-"}`,
-        `Situação de suplência anterior: ${submittedData.situacaoSuplenciaAnterior || "-"}`,
-        `Observações: ${submittedData.observacoes || "-"}`,
+        "Nome completo: " + (d.nomeCompleto || "-"),
+        "CPF: " + mascaraCpf(d.cpf || ""),
+        "RG: " + (d.rg || "-"),
+        "Data de nascimento: " + (textoDataBr(d.dataNascimento) || "-"),
+        "Idade: " + (c.idade || "-"),
+        "Estado civil: " + (d.estadoCivil || "-"),
+        "E-mail: " + (d.email || "-"),
+        "Rede social: " + (d.redeSocial || "-"),
+        "Telefone: " + mascaraTelefone(d.telefone || ""),
+        "Endereço: " + (d.endereco || "-"),
+        "Bairro: " + (d.bairro || "-"),
+        "Escolaridade: " + (d.escolaridade || "-"),
+        "Participou do processo anterior: " + simNao(d.participouProcessoAnterior),
+        "Classificação anterior: " + (d.classificacaoAnterior || "-"),
+        "Situação de suplência anterior: " + (d.situacaoSuplenciaAnterior || "-"),
+        "Observações: " + (d.observacoes || "-"),
         "",
-        `Forma de apresentação dos documentos: ${submittedData.documentDeliveryOption === "physical" ? "ENTREGA FÍSICA NA SECRETARIA EXECUTIVA DO CMDCA" : "UPLOAD NO SISTEMA"}`,
+        "Forma de apresentação dos documentos: " + (fisico ? "ENTREGA FÍSICA NA SECRETARIA EXECUTIVA DO CMDCA" : "UPLOAD NO SISTEMA")
+      );
+      if (fisico && c.prazoEntrega) linhas.push("Prazo para entrega dos documentos na Secretaria Executiva do CMDCA: " + c.prazoEntrega);
+      linhas.push(
         "",
         "DOCUMENTOS ANEXADOS",
-        `Selfie: ${filesSummary.selfie}`,
-        `RG: ${filesSummary.rg}`,
-        `CPF: ${filesSummary.cpf}`,
-        `Comprovante de residência: ${filesSummary.comprovante_residencia}`,
-        `Certificado de escolaridade: ${filesSummary.certificado_escolaridade}`,
-        `Antecedentes criminais: ${filesSummary.certidoes_negativas}`,
+        "Selfie: " + arq("selfie"),
+        "RG: " + arq("rg"),
+        "CPF: " + arq("cpf"),
+        "Comprovante de residência: " + arq("comprovante_residencia"),
+        "Certificado de escolaridade: " + arq("certificado_escolaridade"),
+        "Antecedentes criminais: " + arq("certidoes_negativas"),
         "",
         "DECLARAÇÕES ASSINALADAS",
-        `Disponibilidade para a função: ${formatYesNo(submittedData.declaraDisponibilidade)}`,
-        `Interesse em participar do processo: ${formatYesNo(submittedData.declaraNovaManifestacao)}`,
-        `Ciência do edital: ${formatYesNo(submittedData.declaraCienciaEdital)}`,
-        `Consentimento LGPD: ${formatYesNo(submittedData.aceitaLgpd)}`
-      ];
+        "Disponibilidade para a função: " + simNao(d.declaraDisponibilidade),
+        "Interesse em participar do processo: " + simNao(d.declaraNovaManifestacao),
+        "Ciência do edital: " + simNao(d.declaraCienciaEdital),
+        "Consentimento LGPD: " + simNao(d.aceitaLgpd)
+      );
 
       let y = 15;
-      doc.setFont("helvetica", "bold");
+      const logo = logoParaPdf();
+      if (logo) { doc.addImage(logo, "PNG", 83, y, 44, 44); y += 50; }
+      const titulos = ["COMPROVANTE DE INSCRIÇÃO", "DADOS DO CANDIDATO", "DOCUMENTOS ANEXADOS", "DECLARAÇÕES ASSINALADAS"];
       doc.setFontSize(12);
-
-      if (logoDataUrl) {
-        doc.addImage(logoDataUrl, "PNG", 83, y, 44, 44);
-        y += 50;
-      }
-
-      lines.forEach((line, index) => {
-        if (y > 280) {
-          doc.addPage();
-          y = 15;
-        }
-
-        if (
-          line === "COMPROVANTE DE INSCRIÇÃO" ||
-          line === "DADOS DO CANDIDATO" ||
-          line === "DOCUMENTOS ANEXADOS" ||
-          line === "DECLARAÇÕES ASSINALADAS"
-        ) {
-          doc.setFont("helvetica", "bold");
-        } else {
-          doc.setFont("helvetica", index < 3 ? "bold" : "normal");
-        }
-
-        const wrapped = doc.splitTextToSize(line, 180);
-        doc.text(wrapped, 15, y);
-        y += wrapped.length * 6;
+      linhas.forEach((linha, i) => {
+        if (y > 280) { doc.addPage(); y = 15; }
+        const negrito = titulos.indexOf(linha) >= 0 || i < 3 || linha.indexOf("***") === 0;
+        doc.setFont("helvetica", negrito ? "bold" : "normal");
+        const partes = doc.splitTextToSize(linha, 180);
+        doc.text(partes, 15, y);
+        y += partes.length * 6;
       });
-
-      doc.save(`comprovante_inscricao_${(protocol || "sem_protocolo").replace(/\s+/g, "_")}.pdf`);
+      doc.save("comprovante_inscricao_" + (c.protocolo || "sem_protocolo").replace(/[^A-Za-z0-9_-]+/g, "_") + ".pdf");
     }
 
-    function showSuccess(protocol, candidate, replaced) {
-      formScreen.classList.add("hidden");
-      successScreen.classList.add("active");
-      el("successTitle").textContent = replaced
-        ? "Inscrição substituída com sucesso"
-        : "Inscrição enviada com sucesso";
-      el("successCandidate").textContent = candidate || "-";
-      el("successProtocol").textContent = protocol || "-";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openReplaceModal() {
-      if (!state.existingRegistration) return;
-      replaceInfo.innerHTML = `
-        <strong>Protocolo:</strong> ${state.existingRegistration.protocolo}<br>
-        <strong>Candidato:</strong> ${state.existingRegistration.nomeCompleto}<br>
-        <strong>Data:</strong> ${state.existingRegistration.dataHora}
-      `;
-      replaceModal.classList.add("active");
-    }
-
-    function closeReplaceModal() {
-      replaceModal.classList.remove("active");
-    }
-
-    function getIndexedDb() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, 1);
-
-        request.onupgradeneeded = function(event) {
-          const db = event.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE);
-          }
-        };
-
-        request.onsuccess = function(event) {
-          resolve(event.target.result);
-        };
-
-        request.onerror = function() {
-          reject(new Error("Não foi possível abrir o armazenamento local."));
-        };
-      });
-    }
-
-    async function setDbValue(key, value) {
-      const db = await getIndexedDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put(value, key);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(new Error("Falha ao salvar rascunho."));
-      });
-    }
-
-    async function getDbValue(key) {
-      const db = await getIndexedDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).get(key);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(new Error("Falha ao ler rascunho."));
-      });
-    }
-
-    async function clearDbValue(key) {
-      const db = await getIndexedDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).delete(key);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(new Error("Falha ao limpar rascunho."));
-      });
-    }
-
-    async function saveDraft(showMessage = true) {
-      const data = collectFormData();
-
-      const draft = {
-        formData: data,
-        cpfLookupValue: state.cpfLookupValue,
-        documentDeliveryOption: state.documentDeliveryOption,
-        savedAt: new Date().toISOString()
-      };
-
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-
-      const fileEntries = {};
-      for (const [key, file] of Object.entries(state.files)) {
-        fileEntries[key] = file || null;
-      }
-      await setDbValue(`${DRAFT_KEY}_files`, fileEntries);
-
-      if (showMessage) {
-        setDraftNotice("Rascunho salvo com sucesso neste navegador.");
-      }
-    }
-
-    async function loadDraft() {
+    /* ------------------------------------------------------------------ */
+    /* Rascunho (só texto, 24 h)                                           */
+    /* ------------------------------------------------------------------ */
+    function apagarRestosAntigos() {
+      try { localStorage.removeItem(CHAVE_ANTIGA); } catch (e) {}
       try {
-        const raw = localStorage.getItem(DRAFT_KEY);
-        if (!raw) return;
-
-        const draft = JSON.parse(raw);
-        const data = draft.formData || {};
-
-        const fieldIds = [
-          "nomeCompleto", "cpf", "rg", "dataNascimento", "idadeDeclarada", "estadoCivil",
-          "email", "redeSocial", "telefone", "endereco", "bairro", "escolaridade",
-          "classificacaoAnterior", "situacaoSuplenciaAnterior", "observacoes"
-        ];
-
-        fieldIds.forEach((id) => {
-          if (el(id) && data[id] !== undefined && data[id] !== null) {
-            el(id).value = data[id];
-          }
+        if (window.indexedDB && indexedDB.deleteDatabase) {
+          const req = indexedDB.deleteDatabase(BANCO_ANTIGO);
+          req.onerror = req.onblocked = function () {};
+        }
+      } catch (e) {}
+    }
+    function salvarRascunho() {
+      try {
+        const campos = {};
+        CAMPOS_TEXTO_RASCUNHO.forEach((id) => { campos[id] = $(id).value; });
+        campos.participouProcessoAnterior = $("participouProcessoAnterior").checked;
+        campos.documentDeliveryOption = estado.entrega;
+        localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ salvoEm: Date.now(), campos: campos }));
+      } catch (e) { /* armazenamento cheio ou bloqueado: sem rascunho, sem problema */ }
+    }
+    function agendarRascunho() {
+      clearTimeout(estado.rascunhoTimer);
+      estado.rascunhoTimer = setTimeout(salvarRascunho, 600);
+    }
+    function limparRascunho() {
+      clearTimeout(estado.rascunhoTimer);
+      try { localStorage.removeItem(CHAVE_RASCUNHO); } catch (e) {}
+    }
+    function carregarRascunho() {
+      let bruto = null;
+      try { bruto = localStorage.getItem(CHAVE_RASCUNHO); } catch (e) { return; }
+      if (!bruto) return;
+      try {
+        const r = JSON.parse(bruto);
+        if (!r || typeof r.salvoEm !== "number" || Date.now() - r.salvoEm > RASCUNHO_VALIDADE_MS || r.salvoEm > Date.now() + 60000) {
+          limparRascunho();
+          return;
+        }
+        const c = r.campos || {};
+        CAMPOS_TEXTO_RASCUNHO.forEach((id) => {
+          if (typeof c[id] === "string") $(id).value = c[id];
         });
-
-        el("participouProcessoAnterior").checked = !!data.participouProcessoAnterior;
-        el("declaraDisponibilidade").checked = !!data.declaraDisponibilidade;
-        el("declaraNovaManifestacao").checked = !!data.declaraNovaManifestacao;
-        el("declaraCienciaEdital").checked = !!data.declaraCienciaEdital;
-        el("aceitaLgpd").checked = !!data.aceitaLgpd;
-
-        state.cpfLookupValue = draft.cpfLookupValue || "";
-        state.documentDeliveryOption = draft.documentDeliveryOption || data.documentDeliveryOption || "upload";
-        if (state.documentDeliveryOption === "physical") {
-          el("documentOptionPhysical").checked = true;
-        } else {
-          el("documentOptionUpload").checked = true;
-        }
-
-        const savedFiles = await getDbValue(`${DRAFT_KEY}_files`);
-        if (savedFiles) {
-          Object.keys(state.files).forEach((key) => {
-            if (savedFiles[key]) {
-              state.files[key] = savedFiles[key];
-              updateFileUI(key, savedFiles[key]);
-            }
-          });
-        }
-
-        applyDocumentDeliveryOption();
-        setDraftNotice("Rascunho recuperado com sucesso. Você pode continuar sua inscrição.");
-      } catch (err) {
-        console.error(err);
-      }
+        $("cpf").value = mascaraCpf($("cpf").value);
+        $("telefone").value = mascaraTelefone($("telefone").value);
+        $("participouProcessoAnterior").checked = c.participouProcessoAnterior === true;
+        if (c.documentDeliveryOption === "physical") $("documentOptionPhysical").checked = true;
+        $("idadeDeclarada").value = calcularIdade($("dataNascimento").value);
+        aplicarEntrega();
+        $("avisoRascunhoTexto").textContent = "Recuperamos o texto que você tinha preenchido neste aparelho. A selfie e os documentos precisam ser anexados de novo. Confirme também as declarações no final do formulário.";
+        $("avisoRascunho").hidden = false;
+      } catch (e) { limparRascunho(); }
     }
 
-    async function clearDraft() {
-      localStorage.removeItem(DRAFT_KEY);
-      await clearDbValue(`${DRAFT_KEY}_files`);
-      setDraftNotice("");
+    /* ------------------------------------------------------------------ */
+    /* Limpar                                                              */
+    /* ------------------------------------------------------------------ */
+    function zerarFormulario() {
+      $("formInscricao").reset();
+      $("idadeDeclarada").value = "";
+      limparErros();
+      esconderAviso();
+      dicaCpf("");
+      estado.cpfSeq++;
+      estado.cpfExiste = false;
+      estado.entrega = "upload";
+      $("avisoRascunho").hidden = true;
+      ARQUIVOS.forEach((a) => {
+        estado.tokens[a.campo]++;
+        estado.arquivos[a.campo] = null;
+        $("file_" + a.campo).value = "";
+        definirStatusArquivo(a.campo, "", false);
+      });
+      aplicarEntrega();
     }
 
-    async function submitForm(confirmarSubstituicao = false) {
-      if (state.sending) return;
+    /* ------------------------------------------------------------------ */
+    /* Ligações                                                            */
+    /* ------------------------------------------------------------------ */
+    function iniciar() {
+      apagarRestosAntigos();
+      criarCartoesDeArquivo();
+      aplicarLimitesNaTela();
+      atualizarContagem();
 
-      const data = collectFormData();
-      if (!validateFormData(data)) return;
+      const form = $("formInscricao");
+      form.addEventListener("submit", (e) => { e.preventDefault(); enviar(false); });
+      form.addEventListener("input", (e) => { if (e.target.type !== "file") agendarRascunho(); });
+      form.addEventListener("change", (e) => { if (e.target.type !== "file") agendarRascunho(); });
 
-      state.sending = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando...";
+      $("cpf").addEventListener("input", aoDigitarCpf);
+      $("cpf").addEventListener("blur", () => {
+        const d = soDigitos($("cpf").value);
+        if (d.length > 0 && d.length < 11) marcarErro("cpf", "CPF incompleto. Informe os 11 números.");
+      });
+      $("telefone").addEventListener("input", (e) => { e.target.value = mascaraTelefone(e.target.value); });
+      $("dataNascimento").addEventListener("input", (e) => { $("idadeDeclarada").value = calcularIdade(e.target.value); });
+      $("dataNascimento").addEventListener("change", (e) => { $("idadeDeclarada").value = calcularIdade(e.target.value); });
+      ["documentOptionUpload", "documentOptionPhysical"].forEach((id) => $(id).addEventListener("change", aplicarEntrega));
 
-      try {
-        const arquivos = await buildFilesPayload();
-
-        const payload = {
-          ...data,
-          confirmarSubstituicao,
-          protocoloAnteriorSubstituido: state.existingRegistration?.protocolo || "",
-          arquivos,
-          modoTeste: TEST_MODE
-        };
-
-        const url = TEST_MODE ? `${API_URL}?modo_teste=1` : API_URL;
-
-        const res = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const response = await res.json();
-
-        if (!response.ok) {
-          if (response.requiresConfirmation) {
-            if (response.existingRegistration) {
-              state.existingRegistration = response.existingRegistration;
-            }
-            openReplaceModal();
-            throw new Error(response.message || "Já existe uma inscrição ativa para este CPF.");
-          }
-          throw new Error(response.error || response.message || "Falha ao enviar inscrição.");
-        }
-
-        state.lastReceipt = {
-          protocol: response.protocolo,
-          submittedData: data,
-          replaced: !!response.replacedPrevious,
-          responseData: response
-        };
-
-        closeReplaceModal();
-        await clearDraft();
-        showSuccess(response.protocolo, data.nomeCompleto, !!response.replacedPrevious);
-      } catch (err) {
-        const message = err?.message === "Load failed" || err?.message === "Failed to fetch"
-          ? "Falha de comunicação com o Apps Script. Verifique se o Web App foi implantado com acesso público e tente novamente."
-          : (err.message || "Erro ao enviar inscrição.");
-        setGlobalError(message);
-      } finally {
-        state.sending = false;
-        submitBtn.disabled = !isPeriodOpen();
-        submitBtn.textContent = "Enviar inscrição";
-      }
-    }
-
-    async function lookupCpf(showLookupError = false) {
-      hideExistingRegistration();
-
-      if (!isPeriodOpen()) return;
-
-      const cpf = onlyDigits(el("cpf").value);
-      if (cpf.length !== 11) {
-        state.cpfLookupValue = "";
-        return;
-      }
-
-      try {
-        const url = TEST_MODE
-          ? `${API_URL}?action=checkCpf&cpf=${encodeURIComponent(cpf)}&modo_teste=1`
-          : `${API_URL}?action=checkCpf&cpf=${encodeURIComponent(cpf)}`;
-
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!data.ok) {
-          throw new Error(data.error || "Falha ao consultar CPF.");
-        }
-
-        state.cpfLookupValue = cpf;
-
-        if (data.exists && data.existingRegistration) {
-          showExistingRegistration(data.existingRegistration);
-        }
-      } catch (err) {
-        state.cpfLookupValue = "";
-        if (showLookupError) {
-          setFieldError("cpf", err.message || "Erro ao consultar CPF.");
-        }
-      }
-    }
-
-    function scheduleCpfLookup() {
-      if (state.cpfLookupTimer) {
-        clearTimeout(state.cpfLookupTimer);
-      }
-
-      state.cpfLookupTimer = setTimeout(() => {
-        lookupCpf(false);
-      }, 450);
-    }
-
-    function applyDocumentDeliveryOption() {
-      uploadSection.classList.toggle("disabled", state.documentDeliveryOption === "physical");
-
-      Object.entries(fileMap).forEach(([field, inputId]) => {
-        const input = el(inputId);
-        input.disabled = state.documentDeliveryOption === "physical";
-
-        setFieldError(`${field}_file`, state.documentDeliveryOption === "physical" ? "" : validateFile(field, state.files[field]));
+      $("btnLimpar").addEventListener("click", () => {
+        if (!window.confirm("Apagar tudo o que foi preenchido e os arquivos escolhidos? Isso não pode ser desfeito.")) return;
+        zerarFormulario();
+        limparRascunho();
       });
 
-      updateSelectedFilesCount();
+      $("modalConfirmar").addEventListener("click", () => { fecharModal(); enviar(true); });
+      $("modalCancelar").addEventListener("click", fecharModal);
+      document.addEventListener("keydown", aoTeclaNoModal);
+
+      $("btnComprovante").addEventListener("click", baixarComprovante);
+      $("btnNova").addEventListener("click", () => {
+        estado.comprovante = null;
+        $("telaSucesso").hidden = true;
+        $("cartaoStatus").hidden = false;
+        zerarFormulario();
+        window.scrollTo(0, 0);
+        atualizarStatus(false);
+      });
+      $("statusRetry").addEventListener("click", () => atualizarStatus(false));
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && !estado.enviando && !estado.comprovante &&
+            Date.now() - estado.statusVerificadoEm > 5 * 60 * 1000) atualizarStatus(true);
+      });
+
+      carregarRascunho();
+      atualizarStatus(false);
     }
 
-    function resetFormVisual() {
-      form.reset();
-      el("idadeDeclarada").value = "";
-      clearErrors();
-      hideExistingRegistration();
-      state.cpfLookupValue = "";
-      state.documentDeliveryOption = "upload";
-      el("documentOptionUpload").checked = true;
-      Object.keys(state.files).forEach((key) => {
-        state.files[key] = null;
-        updateFileUI(key, null);
-      });
-      applyDocumentDeliveryOption();
-    }
-
-    async function resetForm() {
-      resetFormVisual();
-      await clearDraft();
-    }
-
-    const fileMap = {
-      rg: "file_rg",
-      cpf: "file_cpf",
-      comprovante_residencia: "file_comprovante_residencia",
-      certificado_escolaridade: "file_certificado_escolaridade",
-      certidoes_negativas: "file_certidoes_negativas"
-    };
-
-    el("cpf").addEventListener("input", async (e) => {
-      e.target.value = maskCpf(e.target.value);
-      state.cpfLookupValue = "";
-      hideExistingRegistration();
-      scheduleCpfLookup();
-      await saveDraft(false);
-    });
-
-    el("cpf").addEventListener("blur", async () => {
-      await lookupCpf(true);
-    });
-
-    el("telefone").addEventListener("input", async (e) => {
-      e.target.value = maskPhone(e.target.value);
-      await saveDraft(false);
-    });
-
-    el("dataNascimento").addEventListener("change", async (e) => {
-      el("idadeDeclarada").value = calculateAge(e.target.value);
-      await saveDraft(false);
-    });
-
-    el("file_selfie").addEventListener("change", async (event) => {
-      const file = event.target.files?.[0] || null;
-      state.files.selfie = file;
-      updateFileUI("selfie", file);
-      setFieldError("selfie_file", file ? validateFile("selfie", file) : "Documento obrigatório.");
-      await saveDraft(false);
-    });
-
-    [
-      "nomeCompleto","rg","estadoCivil","email","redeSocial","endereco","bairro",
-      "classificacaoAnterior","observacoes"
-    ].forEach((id) => {
-      el(id).addEventListener("input", async () => {
-        await saveDraft(false);
-      });
-    });
-
-    ["escolaridade", "situacaoSuplenciaAnterior"].forEach((id) => {
-      el(id).addEventListener("change", async () => {
-        await saveDraft(false);
-      });
-    });
-
-    [
-      "participouProcessoAnterior",
-      "declaraDisponibilidade",
-      "declaraNovaManifestacao",
-      "declaraCienciaEdital",
-      "aceitaLgpd"
-    ].forEach((id) => {
-      el(id).addEventListener("change", async () => {
-        await saveDraft(false);
-      });
-    });
-
-    ["documentOptionUpload", "documentOptionPhysical"].forEach((id) => {
-      el(id).addEventListener("change", async (event) => {
-        state.documentDeliveryOption = event.target.value;
-        applyDocumentDeliveryOption();
-        await saveDraft(false);
-      });
-    });
-
-    el("resetBtn").addEventListener("click", async () => {
-      await resetForm();
-    });
-    el("cancelReplaceBtn").addEventListener("click", closeReplaceModal);
-    el("confirmReplaceBtn").addEventListener("click", async () => {
-      closeReplaceModal();
-      await submitForm(true);
-    });
-    el("downloadReceiptBtn").addEventListener("click", () => {
-      if (!state.lastReceipt) return;
-      void downloadReceiptPdf(
-        state.lastReceipt.protocol,
-        state.lastReceipt.submittedData,
-        state.lastReceipt.replaced,
-        state.lastReceipt.responseData
-      );
-    });
-    el("newSubmissionBtn").addEventListener("click", async () => {
-      successScreen.classList.remove("active");
-      formScreen.classList.remove("hidden");
-      await resetForm();
-      applyPeriodState();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      await submitForm(false);
-    });
-
-    Object.entries(fileMap).forEach(([field, inputId]) => {
-      el(inputId).addEventListener("change", async (event) => {
-        const file = event.target.files?.[0] || null;
-        state.files[field] = file;
-        updateFileUI(field, file);
-        setFieldError(
-          `${field}_file`,
-          state.documentDeliveryOption === "upload"
-            ? (file ? validateFile(field, file) : "Documento obrigatório.")
-            : ""
-        );
-        await saveDraft(false);
-      });
-    });
-
-    applyPeriodState();
-    applyDocumentDeliveryOption();
-    updateSelectedFilesCount();
-    loadDraft();
+    iniciar();
   </script>
 </body>
 </html>
