@@ -4,7 +4,7 @@
 > id de script, e-mail nem dado de candidato. O que é privado está descrito pelo NOME e pelo lugar
 > onde se acha.
 
-## Estado em 11/12/2026, 11h17 de Manaus (medido)
+## Estado em 15/12/2026, 09h49 de Manaus (medido)
 
 - **Inscrições ABERTAS.** O backend respondeu `situacao: "aberto"`, de 11/12 00h00 até 17/12 23h59,
   entrega de documentos até 17/12, modo de teste desligado, sem erro de configuração.
@@ -15,16 +15,29 @@
 - **Testes do backend:** `node --test apps-script/testes/*.test.mjs` — 92 testes em 6 arquivos
   (medido em 10/12).
 
-## ⚠️ O que NÃO foi medido
+## ✅ Teste de ponta a ponta — 15/12/2026, 09h51 de Manaus
 
-- **Nenhuma inscrição foi vista gravando de verdade** na planilha e na pasta do Drive. O teste de
-  ponta a ponta dependia de `MODO_TESTE = SIM` antes da abertura e não chegou a ser feito.
+Feito pela página no ar, com pessoa inventada e o prazo aberto (por isso a linha NÃO sai marcada
+como teste):
+
+- Nome **"Teste Do Sistema Apagar"**, protocolo **`PSS-CT-2026-20261215095145-2188`**, CPF fictício
+  de exemplo, 6 arquivos de teste (selfie + 5 documentos), observação começando com `=`.
+- A página recusou primeiro a rede social sem link de perfil (a validação funciona) e, corrigida,
+  mostrou "Inscrição enviada com sucesso" com o protocolo.
+- Conferência por fora: antes do envio o backend dizia que esse CPF não existia; depois, que existe;
+  um CPF de controle continuou "não existe".
+
+⚠️ **O que NÃO foi medido** (precisa de alguém com acesso à planilha):
+
+- A linha na aba `INSCRICOES` e a pasta no Drive não foram vistas com os olhos. Confira nessa linha:
+  CPF com os 11 dígitos, nascimento `1990-03-15`, e a observação aparecendo como texto (sem virar
+  fórmula).
+- O botão "Baixar comprovante" não foi clicado na produção.
 - Nenhum celular real foi testado (só a tela estreita no computador).
 
-Como fechar isso agora, com o prazo já aberto: abrir a planilha e ver se já há linha na aba
-`INSCRICOES`. Se houver inscrição real com os arquivos na pasta do Drive, o caminho está provado.
-Se não houver nenhuma, fazer uma inscrição com pessoa inventada, anotar o protocolo e apagar a linha
-e a pasta dela depois (decisão do dono em 10/12: apagar os testes só depois de tudo confirmado).
+🗑️ **Para apagar, só depois de tudo confirmado (decisão do dono em 10/12):** a linha desse protocolo
+na aba `INSCRICOES` e a pasta dele no Drive. Apague a linha com o botão direito → "Excluir linha"
+num momento sem envio em andamento; não ordene a planilha.
 
 ## Onde as coisas moram
 
