@@ -109,7 +109,6 @@
     .passos { margin: 10px 0; padding-left: 22px; }
     .passos li { margin: 6px 0; }
     .decl-intro { margin: 0 0 12px; }
-    .decl-ok { margin: 0 0 12px; color: var(--ok); font-weight: 600; }
     #entradaDeclaracoes { margin-bottom: 16px; }
     .aviso-edital .btn { text-decoration: none; }
     .edital-texto { margin-top: 12px; }
@@ -695,12 +694,6 @@
             <div class="grade grade-2" id="slotTitulos"></div>
           </section>
 
-          <section class="secao" aria-labelledby="h-decl-ok">
-            <h3 id="h-decl-ok">Declarações</h3>
-            <p class="decl-ok">Você já marcou as quatro declarações na etapa anterior.</p>
-            <button class="btn btn-claro" type="button" id="btnReverDecl">Rever as declarações</button>
-          </section>
-
           <div class="aviso aviso-erro" id="avisoEnvio" tabindex="-1" hidden>
             <p id="avisoEnvioTexto"></p>
             <button type="button" class="btn btn-claro" id="avisoEnvioAcao" hidden></button>
@@ -1085,13 +1078,6 @@
       $("telaForm").scrollIntoView({ block: "start", behavior: "smooth" });
       $("nomeCompleto").focus({ preventScroll: true });
     }
-    function voltarParaDeclaracoes() {
-      estado.declarou = false;
-      mostrarEtapa();
-      $("entradaDeclaracoes").scrollIntoView({ block: "start", behavior: "smooth" });
-      $(DECLARACOES[0]).focus({ preventScroll: true });
-    }
-
     function elementoDoCampo(chave) {
       if (chave.indexOf("arq_") === 0) return $("file_" + chave.slice(4));
       if (chave === "entrega") return $("documentOptionUpload");
@@ -1683,16 +1669,15 @@
     function logoParaPdf() {
       try {
         const img = $("logoCmdca");
-        if (!img.complete || !img.naturalWidth) return "";
+        if (!img.complete || !img.naturalWidth) return null;
+        const e = Math.min(1, 420 / img.naturalWidth);
         const c = document.createElement("canvas");
-        c.width = 260; c.height = 260;
+        c.width = Math.round(img.naturalWidth * e); c.height = Math.round(img.naturalHeight * e);
         const ctx = c.getContext("2d");
-        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 260, 260);
-        const e = Math.min(260 / img.naturalWidth, 260 / img.naturalHeight);
-        const w = img.naturalWidth * e, h = img.naturalHeight * e;
-        ctx.drawImage(img, (260 - w) / 2, (260 - h) / 2, w, h);
-        return c.toDataURL("image/png");
-      } catch (e) { return ""; }
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        return { dados: c.toDataURL("image/png"), proporcao: c.width / c.height };
+      } catch (e) { return null; }
     }
 
     function simNao(v) { return v ? "SIM" : "NÃO"; }
@@ -1721,14 +1706,8 @@
       const d = c.dados;
       const fisico = d.documentDeliveryOption === "physical";
       const arq = (campo) => (fisico && campo !== "selfie" ? "Entrega física comprometida" : (c.arquivos[campo] || "-"));
-      const linhas = [
-        "CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA",
-        "NOVA OLINDA DO NORTE – AMAZONAS",
-        "Lei federal 8.069/90 – Leis Municipais nº 16/2001, nº 121/2014 e nº 644/2021",
-        "",
-        "COMPROVANTE DE INSCRIÇÃO",
-        ""
-      ];
+      const montarLinhas = (obs) => {
+      const linhas = [];
       if (c.teste) linhas.push("*** INSCRIÇÃO DE TESTE - SEM VALIDADE ***", "");
       linhas.push(
         "Status da inscrição: " + (c.substituiu ? "SUBSTITUIÇÃO DE INSCRIÇÃO ANTERIOR" : "INSCRIÇÃO ENVIADA"),
@@ -1751,7 +1730,7 @@
         "Participou do processo anterior: " + simNao(d.participouProcessoAnterior),
         "Classificação anterior: " + (d.classificacaoAnterior || "-"),
         "Situação de suplência anterior: " + (d.situacaoSuplenciaAnterior || "-"),
-        "Observações: " + (d.observacoes || "-"),
+        "Observações: " + (obs || "-"),
         "",
         "Forma de apresentação dos documentos: " + (fisico ? "ENTREGA FÍSICA NA SECRETARIA EXECUTIVA DO CMDCA" : "UPLOAD NO SISTEMA")
       );
@@ -1774,18 +1753,81 @@
         "Consentimento LGPD: " + simNao(d.aceitaLgpd)
       );
 
-      let y = 15;
+      return linhas;
+      };
+
+      /* Papel timbrado do CMDCA (o mesmo cabeçalho e rodapé dos documentos oficiais) e UMA página A4, sempre. */
+      const AZUL = [7, 59, 122], AZUL2 = [11, 83, 148], OURO = [242, 169, 0];
+      const ESQ = 15, DIR = 195, LARGURA = DIR - ESQ;
       const logo = logoParaPdf();
-      if (logo) { doc.addImage(logo, "PNG", 83, y, 44, 44); y += 50; }
-      const titulos = ["COMPROVANTE DE INSCRIÇÃO", "DADOS DO CANDIDATO", "DOCUMENTOS ANEXADOS", "DECLARAÇÕES ASSINALADAS"];
-      doc.setFontSize(12);
-      linhas.forEach((linha, i) => {
-        if (y > 280) { doc.addPage(); y = 15; }
-        const negrito = titulos.indexOf(linha) >= 0 || i < 3 || linha.indexOf("***") === 0;
-        doc.setFont("helvetica", negrito ? "bold" : "normal");
-        const partes = doc.splitTextToSize(linha, 180);
-        doc.text(partes, 15, y);
-        y += partes.length * 6;
+      if (logo) doc.addImage(logo.dados, "PNG", ESQ, 9, 21 * logo.proporcao, 21);
+      const centro = logo ? (ESQ + 21 * logo.proporcao + DIR) / 2 : 105;
+      doc.setFont("helvetica", "bold"); doc.setTextColor(AZUL[0], AZUL[1], AZUL[2]);
+      doc.setFontSize(10.5); doc.text("CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE", centro, 16, { align: "center" });
+      doc.setFontSize(8); doc.setTextColor(AZUL2[0], AZUL2[1], AZUL2[2]);
+      doc.text("Lei Municipal nº 644/2021, consolidada com as alterações da Lei Municipal nº 989/2022", centro, 21, { align: "center" });
+      doc.setFontSize(9.5); doc.setTextColor(AZUL[0], AZUL[1], AZUL[2]);
+      doc.text("NOVA OLINDA DO NORTE – AMAZONAS", centro, 26, { align: "center" });
+      doc.setDrawColor(AZUL[0], AZUL[1], AZUL[2]); doc.setLineWidth(0.9); doc.line(ESQ, 33, DIR, 33);
+      doc.setDrawColor(OURO[0], OURO[1], OURO[2]); doc.setLineWidth(0.4); doc.line(ESQ, 34.2, DIR, 34.2);
+
+      doc.setDrawColor(OURO[0], OURO[1], OURO[2]); doc.setLineWidth(0.4); doc.line(ESQ, 281.3, DIR, 281.3);
+      doc.setDrawColor(AZUL[0], AZUL[1], AZUL[2]); doc.setLineWidth(0.9); doc.line(ESQ, 282.5, DIR, 282.5);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(AZUL[0], AZUL[1], AZUL[2]);
+      doc.text("Conselho Municipal dos Direitos da Criança e do Adolescente · Rua Passagem Parnaíba, nº 1.703 · Vale do Sol", 105, 286.5, { align: "center" });
+      doc.text("CEP 69230-000 · Nova Olinda do Norte – AM · cmdca2001@gmail.com", 105, 289.8, { align: "center" });
+      doc.text("Página 1 de 1", DIR, 289.8, { align: "right" });
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(AZUL[0], AZUL[1], AZUL[2]);
+      doc.text("COMPROVANTE DE INSCRIÇÃO", 105, 42.5, { align: "center" });
+      doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.setTextColor(60, 60, 60);
+      doc.text("Processo de Escolha Suplementar – Recomposição de Suplentes do Conselho Tutelar – 2026", 105, 47.5, { align: "center" });
+
+      const titulos = ["DADOS DO CANDIDATO", "DOCUMENTOS ANEXADOS", "DECLARAÇÕES ASSINALADAS"];
+      const TOPO = 54, FUNDO = 277;
+      const ehTitulo = (l) => titulos.indexOf(l) >= 0;
+      const ehForte = (l) => ehTitulo(l) || l.indexOf("***") === 0 || l.indexOf("Protocolo: ") === 0;
+      /* Mede o corpo num tamanho de letra; devolve as linhas já quebradas e a altura total. */
+      const medir = (linhas, tam) => {
+        const passo = tam * 0.3528 * 1.32;
+        doc.setFontSize(tam);
+        let altura = 0;
+        const blocos = linhas.map((l) => {
+          if (l === "") { altura += passo * 0.55; return null; }
+          doc.setFont("helvetica", ehForte(l) ? "bold" : "normal");
+          const partes = doc.splitTextToSize(l, LARGURA);
+          altura += partes.length * passo + (ehTitulo(l) ? passo * 0.35 : 0);
+          return partes;
+        });
+        return { blocos: blocos, altura: altura, passo: passo };
+      };
+      let obs = d.observacoes || "";
+      let tam = 10.5;
+      let linhas = montarLinhas(obs);
+      let m = medir(linhas, tam);
+      while (m.altura > FUNDO - TOPO) {
+        if (tam > 7.5) { tam -= 0.5; }
+        else if (obs.length > 60) { obs = obs.slice(0, Math.floor(obs.length * 0.8)).trim() + " […]"; linhas = montarLinhas(obs); }
+        else if (tam > 5) { tam -= 0.5; }
+        else break;
+        m = medir(linhas, tam);
+      }
+      let y = TOPO;
+      doc.setFontSize(tam);
+      linhas.forEach((l, i) => {
+        const partes = m.blocos[i];
+        if (!partes) { y += m.passo * 0.55; return; }
+        const forte = ehForte(l);
+        doc.setFont("helvetica", forte ? "bold" : "normal");
+        if (ehTitulo(l)) doc.setTextColor(AZUL[0], AZUL[1], AZUL[2]);
+        else if (l.indexOf("***") === 0) doc.setTextColor(185, 28, 28);
+        else doc.setTextColor(20, 20, 20);
+        doc.text(partes, ESQ, y + m.passo * 0.75);
+        y += partes.length * m.passo;
+        if (ehTitulo(l)) {
+          doc.setDrawColor(AZUL2[0], AZUL2[1], AZUL2[2]); doc.setLineWidth(0.2); doc.line(ESQ, y + m.passo * 0.12, DIR, y + m.passo * 0.12);
+          y += m.passo * 0.35;
+        }
       });
       doc.save("comprovante_inscricao_" + (c.protocolo || "sem_protocolo").replace(/[^A-Za-z0-9_-]+/g, "_") + ".pdf");
     }
@@ -1925,7 +1967,6 @@
       });
       $("statusRetry").addEventListener("click", () => atualizarStatus(false));
       $("btnContinuar").addEventListener("click", continuarParaFormulario);
-      $("btnReverDecl").addEventListener("click", voltarParaDeclaracoes);
       DECLARACOES.forEach((id) => $(id).addEventListener("change", () => marcarErro(id, "")));
 
       document.addEventListener("visibilitychange", () => {
