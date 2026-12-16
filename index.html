@@ -103,6 +103,14 @@
     .aviso-erro { background: var(--erro-fundo); border-color: #fca5a5; border-left-color: var(--erro); color: #7f1d1d; }
     .aviso-edital { background: var(--azul-claro); border-color: #bfdbfe; border-left-color: var(--azul-2); color: var(--texto); }
     .aviso-edital h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; color: var(--azul); }
+    .aviso-passos { background: #fff; border-color: var(--linha); border-left-color: var(--azul); color: var(--texto); }
+    .aviso-passos h2 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; color: var(--azul); }
+    .aviso-passos h2.passos-sub { margin-top: 18px; }
+    .passos { margin: 10px 0; padding-left: 22px; }
+    .passos li { margin: 6px 0; }
+    .decl-intro { margin: 0 0 12px; }
+    .decl-ok { margin: 0 0 12px; color: var(--ok); font-weight: 600; }
+    #entradaDeclaracoes { margin-bottom: 16px; }
     .aviso-edital .btn { text-decoration: none; }
     .edital-texto { margin-top: 12px; }
     .edital-texto summary {
@@ -301,6 +309,22 @@
       </div>
     </section>
 
+    <section class="aviso aviso-passos" id="entradaPassos" aria-labelledby="h-passos" hidden>
+      <h2 id="h-passos">O que é este processo</h2>
+      <p>O Conselho Tutelar tem cinco conselheiros titulares. Quando um deles entra de férias, se afasta ou deixa o cargo, quem assume é um suplente. Hoje não há suplente disponível em Nova Olinda do Norte, porque os suplentes escolhidos em 2023 renunciaram.</p>
+      <p>Por isso o CMDCA abriu este <strong>processo de escolha suplementar</strong>: uma escolha extraordinária, prevista na Resolução nº 231/2022 do CONANDA, só para formar uma nova lista de suplentes até o fim do mandato atual (2024–2027). Os conselheiros do CMDCA analisam os documentos dos inscritos e escolhem os suplentes por voto secreto, em sessão pública.</p>
+      <p>Ser escolhido não garante vaga nem remuneração: o suplente só é chamado, pela ordem de classificação, quando um titular precisa ser substituído, e antes passa por uma formação obrigatória. Este processo não substitui a eleição normal do Conselho Tutelar, feita pelo voto da população.</p>
+      <h2 class="passos-sub">Como funciona a inscrição</h2>
+      <p><strong>Quem pode participar:</strong> quem tem mais de 21 anos, mora no município há mais de 5 anos, concluiu o ensino médio e tem idoneidade moral.</p>
+      <ol class="passos">
+        <li><strong>Leia o edital</strong>, no quadro logo abaixo.</li>
+        <li><strong>Marque as declarações</strong> e toque em “Continuar para a inscrição”.</li>
+        <li><strong>Preencha seus dados e envie os documentos:</strong> selfie, RG, CPF, comprovante de residência, certificado de escolaridade e antecedentes criminais. Se preferir, você pode entregar as cópias na Secretaria Executiva do CMDCA.</li>
+        <li><strong>Guarde o protocolo</strong> que aparece no final. Ele é o comprovante da sua inscrição.</li>
+      </ol>
+      <p id="passosDatas">A votação do CMDCA será em <strong>22/12/2026, às 10h</strong>, e o resultado sai no mesmo dia, às 16h. O calendário completo está no art. 7º do edital.</p>
+    </section>
+
     <section class="aviso aviso-edital" id="cartaoEdital" aria-labelledby="h-edital">
       <h2 id="h-edital">Edital do processo</h2>
       <p id="editalTexto">Leia abaixo o texto do edital aprovado pelo CMDCA. A versão publicada no Diário Oficial ficará disponível aqui para baixar.</p>
@@ -460,6 +484,38 @@
           <!-- EDITAL:FIM -->
         </div>
       </details>
+    </section>
+
+    <section class="secao" id="entradaDeclaracoes" aria-labelledby="h-decl" hidden>
+      <h3 id="h-decl">Declarações</h3>
+      <p class="decl-intro">Para abrir o formulário de inscrição, leia e marque as quatro declarações abaixo.</p>
+      <div class="so-leitor" id="resumoDecl" role="alert"></div>
+      <label class="caixa" for="declaraDisponibilidade">
+        <input id="declaraDisponibilidade" name="declaraDisponibilidade" type="checkbox" required aria-required="true" aria-describedby="erro-declaraDisponibilidade" />
+        <span>Confirmo que tenho disponibilidade para exercer a função de Conselheiro Tutelar suplente, nos termos do procedimento.</span>
+      </label>
+      <small class="erro" id="erro-declaraDisponibilidade"></small>
+
+      <label class="caixa" for="declaraNovaManifestacao">
+        <input id="declaraNovaManifestacao" name="declaraNovaManifestacao" type="checkbox" required aria-required="true" aria-describedby="erro-declaraNovaManifestacao" />
+        <span>Confirmo meu interesse em participar deste processo de escolha suplementar para recomposição de suplentes.</span>
+      </label>
+      <small class="erro" id="erro-declaraNovaManifestacao"></small>
+
+      <label class="caixa" for="declaraCienciaEdital">
+        <input id="declaraCienciaEdital" name="declaraCienciaEdital" type="checkbox" required aria-required="true" aria-describedby="erro-declaraCienciaEdital" />
+        <span>Declaro ciência integral das regras do edital e das condições da inscrição e declaro, sob as penas da lei, que resido no Município de Nova Olinda do Norte há mais de 5 (cinco) anos.</span>
+      </label>
+      <small class="erro" id="erro-declaraCienciaEdital"></small>
+
+      <label class="caixa" for="aceitaLgpd">
+        <input id="aceitaLgpd" name="aceitaLgpd" type="checkbox" required aria-required="true" aria-describedby="erro-aceitaLgpd" />
+        <span>Autorizo o tratamento dos meus dados pessoais e documentos exclusivamente para fins de inscrição, análise, validação, classificação e demais atos administrativos do PSS Conselho Tutelar 2026, nos termos da LGPD.</span>
+      </label>
+      <small class="erro" id="erro-aceitaLgpd"></small>
+      <div class="acoes">
+        <button class="btn btn-primario" type="button" id="btnContinuar">Continuar para a inscrição</button>
+      </div>
     </section>
 
     <div id="telaForm" hidden>
@@ -633,31 +689,10 @@
             <small class="erro" id="erro-arquivosTotal" tabindex="-1"></small>
           </section>
 
-          <section class="secao" aria-labelledby="h-decl">
-            <h3 id="h-decl">Declarações</h3>
-            <label class="caixa" for="declaraDisponibilidade">
-              <input id="declaraDisponibilidade" name="declaraDisponibilidade" type="checkbox" required aria-required="true" aria-describedby="erro-declaraDisponibilidade" />
-              <span>Confirmo que tenho disponibilidade para exercer a função de Conselheiro Tutelar suplente, nos termos do procedimento.</span>
-            </label>
-            <small class="erro" id="erro-declaraDisponibilidade"></small>
-
-            <label class="caixa" for="declaraNovaManifestacao">
-              <input id="declaraNovaManifestacao" name="declaraNovaManifestacao" type="checkbox" required aria-required="true" aria-describedby="erro-declaraNovaManifestacao" />
-              <span>Confirmo meu interesse em participar deste processo de escolha suplementar para recomposição de suplentes.</span>
-            </label>
-            <small class="erro" id="erro-declaraNovaManifestacao"></small>
-
-            <label class="caixa" for="declaraCienciaEdital">
-              <input id="declaraCienciaEdital" name="declaraCienciaEdital" type="checkbox" required aria-required="true" aria-describedby="erro-declaraCienciaEdital" />
-              <span>Declaro ciência integral das regras do edital e das condições da inscrição e declaro, sob as penas da lei, que resido no Município de Nova Olinda do Norte há mais de 5 (cinco) anos.</span>
-            </label>
-            <small class="erro" id="erro-declaraCienciaEdital"></small>
-
-            <label class="caixa" for="aceitaLgpd">
-              <input id="aceitaLgpd" name="aceitaLgpd" type="checkbox" required aria-required="true" aria-describedby="erro-aceitaLgpd" />
-              <span>Autorizo o tratamento dos meus dados pessoais e documentos exclusivamente para fins de inscrição, análise, validação, classificação e demais atos administrativos do PSS Conselho Tutelar 2026, nos termos da LGPD.</span>
-            </label>
-            <small class="erro" id="erro-aceitaLgpd"></small>
+          <section class="secao" aria-labelledby="h-decl-ok">
+            <h3 id="h-decl-ok">Declarações</h3>
+            <p class="decl-ok">Você já marcou as quatro declarações na etapa anterior.</p>
+            <button class="btn btn-claro" type="button" id="btnReverDecl">Rever as declarações</button>
           </section>
 
           <div class="aviso aviso-erro" id="avisoEnvio" tabindex="-1" hidden>
@@ -779,6 +814,7 @@
       statusTimer: null,
       statusVerificadoEm: 0,
       rascunhoTimer: null,
+      declarou: false,
       jspdfAgendado: false
     };
     ARQUIVOS.forEach((a) => { estado.arquivos[a.campo] = null; estado.tokens[a.campo] = 0; });
@@ -971,7 +1007,7 @@
       estado.statusVerificadoEm = Date.now();
 
       $("faixaTeste").hidden = !estado.modoTeste;
-      $("telaForm").hidden = !(estado.aberto || estado.situacao === "antes");
+      mostrarEtapa();
       $("campos").disabled = !estado.aberto || estado.enviando;
 
       const prazo = estado.periodo && estado.periodo.entregaDocumentosAte ? textoData(estado.periodo.entregaDocumentosAte) : "";
@@ -1009,6 +1045,42 @@
     /* ------------------------------------------------------------------ */
     /* Erros de campo                                                      */
     /* ------------------------------------------------------------------ */
+    /* Entrada: primeiro a explicação e as declarações; o formulário só abre depois. */
+    const DECLARACOES = ["declaraDisponibilidade", "declaraNovaManifestacao", "declaraCienciaEdital", "aceitaLgpd"];
+    function mostrarEtapa() {
+      const podeVer = (estado.aberto || estado.situacao === "antes") && !estado.comprovante;
+      $("entradaPassos").hidden = !(podeVer && !estado.declarou);
+      $("entradaDeclaracoes").hidden = !(podeVer && !estado.declarou);
+      $("telaForm").hidden = !(podeVer && estado.declarou);
+    }
+    function continuarParaFormulario() {
+      limparErros();
+      $("resumoDecl").textContent = "";
+      const faltam = DECLARACOES.filter((id) => !$(id).checked);
+      if (faltam.length) {
+        faltam.forEach((id) => marcarErro(id, id === "aceitaLgpd"
+          ? "Marque a autorização de tratamento de dados para continuar."
+          : "Marque esta declaração para continuar."));
+        $("resumoDecl").textContent = faltam.length === 1
+          ? "Falta marcar 1 declaração."
+          : "Faltam " + faltam.length + " declarações para marcar.";
+        const primeiro = $(faltam[0]);
+        primeiro.scrollIntoView({ block: "center", behavior: "smooth" });
+        primeiro.focus({ preventScroll: true });
+        return;
+      }
+      estado.declarou = true;
+      mostrarEtapa();
+      $("telaForm").scrollIntoView({ block: "start", behavior: "smooth" });
+      $("nomeCompleto").focus({ preventScroll: true });
+    }
+    function voltarParaDeclaracoes() {
+      estado.declarou = false;
+      mostrarEtapa();
+      $("entradaDeclaracoes").scrollIntoView({ block: "start", behavior: "smooth" });
+      $(DECLARACOES[0]).focus({ preventScroll: true });
+    }
+
     function elementoDoCampo(chave) {
       if (chave.indexOf("arq_") === 0) return $("file_" + chave.slice(4));
       if (chave === "entrega") return $("documentOptionUpload");
@@ -1341,7 +1413,9 @@
       $("resumoErros").textContent = erros.length === 1
         ? "Falta corrigir 1 item. Veja o campo marcado em vermelho."
         : "Faltam " + erros.length + " itens para corrigir. Veja os campos marcados em vermelho.";
-      const primeiro = elementoDoCampo(erros[0].chave);
+      const decl = erros.filter((e) => DECLARACOES.indexOf(e.chave) !== -1);
+      if (decl.length) { estado.declarou = false; mostrarEtapa(); }
+      const primeiro = elementoDoCampo((decl[0] || erros[0]).chave);
       if (primeiro) {
         primeiro.scrollIntoView({ block: "center", behavior: "smooth" });
         primeiro.focus({ preventScroll: true });
@@ -1753,7 +1827,7 @@
         if (c.documentDeliveryOption === "physical") $("documentOptionPhysical").checked = true;
         $("idadeDeclarada").value = calcularIdade($("dataNascimento").value);
         aplicarEntrega();
-        $("avisoRascunhoTexto").textContent = "Recuperamos o texto que você tinha preenchido neste aparelho. A selfie e os documentos precisam ser anexados de novo. Confirme também as declarações no final do formulário.";
+        $("avisoRascunhoTexto").textContent = "Recuperamos o texto que você tinha preenchido neste aparelho. A selfie e os documentos precisam ser anexados de novo.";
         $("avisoRascunho").hidden = false;
       } catch (e) { limparRascunho(); }
     }
@@ -1763,6 +1837,10 @@
     /* ------------------------------------------------------------------ */
     function zerarFormulario() {
       $("formInscricao").reset();
+      DECLARACOES.forEach((id) => { $(id).checked = false; });
+      $("resumoDecl").textContent = "";
+      estado.declarou = false;
+      mostrarEtapa();
       $("idadeDeclarada").value = "";
       limparErros();
       esconderAviso();
@@ -1817,6 +1895,7 @@
         if (!window.confirm("Apagar tudo o que foi preenchido e os arquivos escolhidos? Isso não pode ser desfeito.")) return;
         zerarFormulario();
         limparRascunho();
+        window.scrollTo(0, 0);
       });
 
       $("modalConfirmar").addEventListener("click", () => { fecharModal(); enviar(true); });
@@ -1833,6 +1912,9 @@
         atualizarStatus(false);
       });
       $("statusRetry").addEventListener("click", () => atualizarStatus(false));
+      $("btnContinuar").addEventListener("click", continuarParaFormulario);
+      $("btnReverDecl").addEventListener("click", voltarParaDeclaracoes);
+      DECLARACOES.forEach((id) => $(id).addEventListener("change", () => marcarErro(id, "")));
 
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && !estado.enviando && !estado.comprovante &&
