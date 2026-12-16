@@ -57,10 +57,7 @@
       max-width: 880px; margin: 0 auto; padding: 20px 16px;
       display: flex; gap: 18px; align-items: center;
     }
-    .topo img {
-      width: 84px; height: 84px; flex: 0 0 auto; object-fit: contain;
-      background: #fff; border-radius: 14px; padding: 6px;
-    }
+    .topo img { width: 128px; height: auto; flex: 0 0 auto; }
     .topo h1 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800; }
     .topo .municipio { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: #e0e7ff; }
     .topo .leis { margin: 4px 0 0; font-size: 13px; color: #dbeafe; }
@@ -230,6 +227,7 @@
     @media (min-width: 640px) {
       .topo-int { padding: 24px 20px; }
       .topo h1 { font-size: 20px; }
+      .topo img { width: 172px; }
       main { padding: 24px 20px 56px; }
       .secao { padding: 22px 24px; }
       .grade-2 { grid-template-columns: 1fr 1fr; }
@@ -240,7 +238,8 @@
       .sucesso { padding: 36px 28px; }
     }
     @media (max-width: 420px) {
-      .topo-int { flex-direction: column; text-align: center; }
+      .topo-int { flex-direction: column; text-align: center; gap: 12px; }
+      .topo img { width: 148px; }
       .topo .processo { text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -257,7 +256,7 @@
 
   <header class="topo">
     <div class="topo-int">
-      <img src="./Logo CMDCA.png" alt="Logo do CMDCA" width="84" height="84" id="logoCmdca" />
+      <img src="./Logo CMDCA.png?v=2" alt="Logo do CMDCA" width="504" height="421" id="logoCmdca" />
       <div>
         <h1>CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA</h1>
         <p class="municipio">NOVA OLINDA DO NORTE – AMAZONAS</p>
