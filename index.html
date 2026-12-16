@@ -104,6 +104,9 @@
     .aviso-info { background: var(--aviso-fundo); border-color: #fcd34d; border-left-color: #d97706; color: var(--aviso); }
     .aviso-ok { background: var(--ok-fundo); border-color: #86efac; border-left-color: #15803d; color: var(--ok); }
     .aviso-erro { background: var(--erro-fundo); border-color: #fca5a5; border-left-color: var(--erro); color: #7f1d1d; }
+    .aviso-edital { background: var(--azul-claro); border-color: #bfdbfe; border-left-color: var(--azul-2); color: var(--texto); }
+    .aviso-edital h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; color: var(--azul); }
+    .aviso-edital .btn { text-decoration: none; }
     .aviso:focus { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 
     /* Seções do formulário */
@@ -259,7 +262,7 @@
         <h1>CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA</h1>
         <p class="municipio">NOVA OLINDA DO NORTE – AMAZONAS</p>
         <p class="leis">Lei federal 8.069/90 – Leis Municipais nº 16/2001, Nº 121/2014 e Nº 644/2021</p>
-        <p class="processo">Processo Simplificado de Recomposição de Suplentes do Conselho Tutelar – Inscrição On-line 2026</p>
+        <p class="processo">Processo de Escolha Suplementar – Recomposição de Suplentes do Conselho Tutelar – Inscrição On-line 2026</p>
       </div>
     </div>
   </header>
@@ -276,6 +279,12 @@
         <p id="statusTexto">Aguarde um instante.</p>
         <button type="button" class="btn btn-claro" id="statusRetry" hidden>Tentar de novo</button>
       </div>
+    </section>
+
+    <section class="aviso aviso-edital" id="cartaoEdital" aria-labelledby="h-edital">
+      <h2 id="h-edital">Edital do processo</h2>
+      <p id="editalTexto">O edital estará disponível aqui para baixar assim que for publicado no Diário Oficial.</p>
+      <a class="btn btn-primario" id="editalLink" href="#" target="_blank" rel="noopener" hidden>Baixar o edital (PDF)</a>
     </section>
 
     <div id="telaForm" hidden>
@@ -459,13 +468,13 @@
 
             <label class="caixa" for="declaraNovaManifestacao">
               <input id="declaraNovaManifestacao" name="declaraNovaManifestacao" type="checkbox" required aria-required="true" aria-describedby="erro-declaraNovaManifestacao" />
-              <span>Confirmo meu interesse em participar deste processo simplificado para recomposição de suplentes.</span>
+              <span>Confirmo meu interesse em participar deste processo de escolha suplementar para recomposição de suplentes.</span>
             </label>
             <small class="erro" id="erro-declaraNovaManifestacao"></small>
 
             <label class="caixa" for="declaraCienciaEdital">
               <input id="declaraCienciaEdital" name="declaraCienciaEdital" type="checkbox" required aria-required="true" aria-describedby="erro-declaraCienciaEdital" />
-              <span>Declaro ciência integral das regras do edital e das condições da inscrição.</span>
+              <span>Declaro ciência integral das regras do edital e das condições da inscrição e declaro, sob as penas da lei, que resido no Município de Nova Olinda do Norte há mais de 5 (cinco) anos.</span>
             </label>
             <small class="erro" id="erro-declaraCienciaEdital"></small>
 
@@ -539,6 +548,9 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzFZyTDbhGZaqsKVRjMV7d2cyE1x9RH-G2ehZjbgr6giDMlAzrcv7iZwsGAD_lbZ8J2rg/exec";
+
+    // Endereco do edital em PDF. Preencher (https://...) DEPOIS da publicacao no Diario Oficial; vazio mostra "sera publicado".
+    const EDITAL_URL = "";
 
     /* ------------------------------------------------------------------ */
     /* Constantes                                                          */
@@ -1497,7 +1509,7 @@
         "DECLARAÇÕES ASSINALADAS",
         "Disponibilidade para a função: " + simNao(d.declaraDisponibilidade),
         "Interesse em participar do processo: " + simNao(d.declaraNovaManifestacao),
-        "Ciência do edital: " + simNao(d.declaraCienciaEdital),
+        "Ciência do edital e residência há mais de 5 anos: " + simNao(d.declaraCienciaEdital),
         "Consentimento LGPD: " + simNao(d.aceitaLgpd)
       );
 
@@ -1596,7 +1608,16 @@
     /* ------------------------------------------------------------------ */
     /* Ligações                                                            */
     /* ------------------------------------------------------------------ */
+    function mostrarEdital() {
+      // So aceita endereco https completo; vazio (ou qualquer outra coisa) deixa o aviso "sera publicado".
+      if (!/^https:\/\/[^\s"<>]+$/.test(EDITAL_URL)) return;
+      const a = $("editalLink");
+      a.href = EDITAL_URL; a.hidden = false;
+      $("editalTexto").textContent = "Leia o edital antes de fazer a inscrição.";
+    }
+
     function iniciar() {
+      mostrarEdital();
       apagarRestosAntigos();
       criarCartoesDeArquivo();
       aplicarLimitesNaTela();
