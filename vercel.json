@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "pss-conselho-tutelar-non-2026.vercel.app" }],
+      "destination": "https://pss.cmdcanon.cloud/",
+      "permanent": false
+    },
+    {
       "source": "/:caminho*",
       "has": [{ "type": "host", "value": "pss-conselho-tutelar-non-2026.vercel.app" }],
       "destination": "https://pss.cmdcanon.cloud/:caminho*",
