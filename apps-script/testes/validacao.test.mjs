@@ -44,7 +44,7 @@ test('CPF com dígito errado é recusado; o certo é aceito', () => {
 });
 
 test('cada campo obrigatório ausente é recusado; os opcionais podem faltar', () => {
-  const obrigatorios = ['nomeCompleto', 'rg', 'dataNascimento', 'estadoCivil', 'email', 'redeSocial', 'telefone',
+  const obrigatorios = ['nomeCompleto', 'rg', 'dataNascimento', 'estadoCivil', 'email', 'telefone',
     'endereco', 'bairro', 'escolaridade', 'situacaoSuplenciaAnterior', 'participouProcessoAnterior',
     'documentDeliveryOption', 'arquivos'];
   for (const campo of obrigatorios) {
@@ -55,7 +55,7 @@ test('cada campo obrigatório ausente é recusado; os opcionais podem faltar', (
   for (const campo of ['nomeCompleto', 'rg', 'estadoCivil', 'endereco', 'bairro']) {
     recusa(corpoValido({ [campo]: '   ' }), campo); // só espaços também é vazio
   }
-  for (const campo of ['classificacaoAnterior', 'observacoes']) {
+  for (const campo of ['classificacaoAnterior', 'observacoes', 'redeSocial']) {
     const c = corpoValido();
     delete c[campo];
     assert.equal(validar(c).ok, true, campo + ' é opcional');
@@ -77,6 +77,11 @@ test('e-mail, rede social e telefone', () => {
   recusa(corpoValido({ email: 'sem-arroba' }), 'email');
   recusa(corpoValido({ email: 'a b@x.com' }), 'email');
   recusa(corpoValido({ redeSocial: 'maria_exemplo' }), 'redeSocial');
+  // rede social é OPCIONAL (16/12/2026): vazio passa e grava vazio; preenchida errado continua recusada
+  const semRede = validar(corpoValido({ redeSocial: '' }));
+  assert.equal(semRede.ok, true);
+  assert.equal(semRede.dados.redeSocial, '');
+  assert.equal(validar(corpoValido({ redeSocial: '   ' })).ok, true);
   recusa(corpoValido({ redeSocial: 'https://twitter.com/maria' }), 'redeSocial');
   assert.equal(validar(corpoValido({ redeSocial: 'https://facebook.com/maria.exemplo' })).ok, true);
   recusa(corpoValido({ telefone: '999990000' }), 'telefone'); // 9 dígitos

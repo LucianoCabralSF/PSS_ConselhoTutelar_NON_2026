@@ -357,7 +357,7 @@ function validarInscricao_(corpo, agoraMs) {
     ['rg', 'RG', true, false],
     ['estadoCivil', 'Estado civil', true, false],
     ['email', 'E-mail', true, false],
-    ['redeSocial', 'Instagram ou Facebook', true, false],
+    ['redeSocial', 'Instagram ou Facebook', false, false], // opcional desde 16/12/2026: nem todo candidato tem
     ['endereco', 'Endereço', true, false],
     ['bairro', 'Bairro', true, false],
     ['escolaridade', 'Escolaridade', true, false],
@@ -395,8 +395,8 @@ function validarInscricao_(corpo, agoraMs) {
   d.telefone = fone;
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return falha('E-mail inválido.', 'email');
-  var rede = d.redeSocial.toLowerCase();
-  if (rede.indexOf('instagram.com/') === -1 && rede.indexOf('facebook.com/') === -1) {
+  var rede = String(d.redeSocial || '').toLowerCase();
+  if (rede && rede.indexOf('instagram.com/') === -1 && rede.indexOf('facebook.com/') === -1) {
     return falha('Informe um link válido de Instagram ou Facebook.', 'redeSocial');
   }
 

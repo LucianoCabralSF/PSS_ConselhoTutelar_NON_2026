@@ -578,8 +578,8 @@
               </div>
 
               <div class="campo">
-                <label for="redeSocial">Instagram ou Facebook</label>
-                <input id="redeSocial" name="redeSocial" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/... ou https://facebook.com/..." required aria-required="true" aria-describedby="erro-redeSocial" />
+                <label for="redeSocial">Instagram ou Facebook <span class="opc">(opcional)</span></label>
+                <input id="redeSocial" name="redeSocial" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/... ou https://facebook.com/..." aria-describedby="erro-redeSocial" />
                 <small class="erro" id="erro-redeSocial"></small>
               </div>
 
@@ -1382,7 +1382,7 @@
       }
       if (!d.estadoCivil) add("estadoCivil", "Informe o estado civil.");
       if (!emailValido(d.email)) add("email", "Informe um e-mail válido, por exemplo nome@exemplo.com.");
-      if (!redeSocialValida(d.redeSocial)) add("redeSocial", "Informe o link do seu perfil no Instagram ou no Facebook (instagram.com/... ou facebook.com/...).");
+      if (d.redeSocial && !redeSocialValida(d.redeSocial)) add("redeSocial", "Se for informar, use o link do seu perfil no Instagram ou no Facebook (instagram.com/... ou facebook.com/...). Se não tiver, deixe em branco.");
       if (d.telefone.length < 10 || d.telefone.length > 11) add("telefone", "Informe o telefone com DDD, por exemplo (97) 99999-9999.");
       if (!d.endereco) add("endereco", "Informe o endereço.");
       if (!d.bairro) add("bairro", "Informe o bairro.");
