@@ -104,6 +104,27 @@
     .aviso-edital { background: var(--azul-claro); border-color: #bfdbfe; border-left-color: var(--azul-2); color: var(--texto); }
     .aviso-edital h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; color: var(--azul); }
     .aviso-edital .btn { text-decoration: none; }
+    .edital-texto { margin-top: 12px; }
+    .edital-texto summary {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; cursor: pointer;
+      font-weight: 700; color: var(--azul); background: #fff; border: 2px solid var(--azul-2); border-radius: 10px;
+    }
+    .edital-texto summary:focus-visible { outline: 3px solid var(--azul-2); outline-offset: 2px; }
+    .edital-texto[open] summary { margin-bottom: 12px; }
+    .edital-corpo {
+      background: #fff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 18px 16px;
+      font-size: 15px; line-height: 1.55; color: var(--texto); overflow-wrap: anywhere;
+    }
+    .edital-corpo p { margin: 0 0 10px; }
+    .edital-corpo h4 { margin: 20px 0 8px; font-size: 15px; color: var(--azul); }
+    .edital-corpo .ed-c { text-align: center; }
+    .edital-corpo .ed-d { text-align: right; margin-top: 18px; }
+    .edital-corpo .ed-item { margin: 0 0 6px; padding-left: 18px; }
+    .edital-corpo .ed-tabela { overflow-x: auto; margin: 0 0 12px; }
+    .edital-corpo table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .edital-corpo th, .edital-corpo td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }
+    .edital-corpo th { background: #e2e8f0; }
+    .edital-corpo .pend { background: #fef08a; }
     .aviso:focus { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 
     /* Seções do formulário */
@@ -282,8 +303,163 @@
 
     <section class="aviso aviso-edital" id="cartaoEdital" aria-labelledby="h-edital">
       <h2 id="h-edital">Edital do processo</h2>
-      <p id="editalTexto">O edital estará disponível aqui para baixar assim que for publicado no Diário Oficial.</p>
-      <a class="btn btn-primario" id="editalLink" href="#" target="_blank" rel="noopener" hidden>Baixar o edital (PDF)</a>
+      <p id="editalTexto">Leia abaixo o texto do edital aprovado pelo CMDCA. A versão publicada no Diário Oficial ficará disponível aqui para baixar.</p>
+      <a class="btn btn-primario" id="editalLink" href="#" target="_blank" rel="noopener" hidden>Baixar o edital publicado (PDF)</a>
+      <details class="edital-texto" id="editalCompleto">
+        <summary>Ler o texto do edital</summary>
+        <div class="edital-corpo">
+          <!-- EDITAL:INICIO (texto gerado; nao editar a mao) -->
+          <p class="ed-c"><strong>EDITAL Nº </strong><strong>001</strong><strong>/2026 – CMDCA/NON</strong></p>
+          <p class="ed-c"><strong>PROCESSO DE ESCOLHA SUPLEMENTAR, POR VOTAÇÃO INDIRETA, PARA RECOMPOSIÇÃO EXCEPCIONAL DO CADASTRO DE SUPLENTES DO CONSELHO TUTELAR DE NOVA OLINDA DO NORTE/AM</strong></p>
+          <p>O <strong>CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE – CMDCA</strong> de Nova Olinda do Norte/AM, no uso das atribuições que lhe conferem o art. 139 da Lei Federal nº 8.069/1990 (Estatuto da Criança e do Adolescente – ECA), o art. 16, §§ 2º e 3º, da Resolução nº 231, de 28 de dezembro de 2022, do Conselho Nacional dos Direitos da Criança e do Adolescente – CONANDA, o art. 7º, inciso XVI, da Lei Municipal nº 644/2021, consolidada com as alterações da Lei Municipal nº 989/2022, e os arts. 6º, § 1º, e 17 da Lei Municipal nº 121/2014, considerando a Resolução nº 006/2026 – CMDCA, alterada pela Resolução nº 012/2026 – CMDCA, e o Parecer nº 022/2026 – PJMNON, emitido pela Procuradoria-Geral do Município no Processo Administrativo nº 1963/2026, torna público o presente Edital, conforme as disposições a seguir.</p>
+          <h4>CAPÍTULO I – DA FUNDAMENTAÇÃO LEGAL</h4>
+          <p><strong>Art. 1º</strong> O presente Edital é fundamentado nas seguintes normas:</p>
+          <p class="ed-item">I – Constituição Federal de 1988, especialmente os arts. 37, caput, e 227;</p>
+          <p class="ed-item">II – Lei Federal nº 8.069/1990 – Estatuto da Criança e do Adolescente (ECA), especialmente os arts. 131 a 140;</p>
+          <p class="ed-item">III – Resolução nº 231, de 28 de dezembro de 2022, do CONANDA, especialmente os arts. 7º, 8º, 10, 11, 12, 15, 16 e 28;</p>
+          <p class="ed-item">IV – Lei Municipal nº 121/2014, que disciplina o funcionamento do Conselho Tutelar, especialmente os arts. 6º, 15 e 17;</p>
+          <p class="ed-item">V – Lei Municipal nº 644/2021, consolidada com as alterações da Lei Municipal nº 989/2022, especialmente os arts. 7º, inciso XVI, 29 e 86, parágrafo único;</p>
+          <p class="ed-item">VI – Resolução nº 006, de 14 de abril de 2026 – CMDCA, aprovada por unanimidade na reunião de 09 de abril de 2026 e publicada no Diário Oficial dos Municípios do Estado do Amazonas em 24 de abril de 2026 (Edição nº 4092);</p>
+          <p class="ed-item">VII – Parecer nº 022/2026 – PJMNON, da Procuradoria-Geral do Município (Processo Administrativo nº 1963/2026).</p>
+          <h4>CAPÍTULO II – DO OBJETO, DA JUSTIFICATIVA E DO CARÁTER EXCEPCIONAL</h4>
+          <p><strong>Art. 2º</strong> O presente Edital tem por objeto o processo de escolha suplementar destinado a formar cadastro de suplentes do Conselho Tutelar de Nova Olinda do Norte/AM, pelo tempo restante do mandato em curso (quadriênio 2024–2027), nos termos do art. 6º, § 1º, da Lei Municipal nº 121/2014 e do art. 16, § 2º, da Resolução nº 231/2022 – CONANDA.</p>
+          <p>Parágrafo único. Por se realizar nos dois últimos anos do mandato, a escolha será feita de forma indireta, pelo voto dos conselheiros de direitos do CMDCA, reunidos como colégio eleitoral, na forma do art. 16, § 3º, da Resolução nº 231/2022 – CONANDA.</p>
+          <p><strong>Art. 3º</strong> O procedimento justifica-se pelo esgotamento da lista de suplentes do processo de escolha para o quadriênio 2024–2027, em razão da renúncia formalizada pelos candidatos classificados como suplentes, não havendo, atualmente, suplente apto a ser convocado nos casos de férias, licença, afastamento, impedimento ou vacância dos conselheiros titulares, o que põe em risco a continuidade de serviço público essencial e ininterrupto de proteção à criança e ao adolescente.</p>
+          <p>§ 1º A motivação administrativa da medida está registrada na Resolução nº 006/2026 – CMDCA e nos autos do Processo Administrativo nº 1963/2026.</p>
+          <p>§ 2º O Ministério Público foi previamente consultado sobre a recomposição excepcional do cadastro de suplentes e não se opôs à sua realização, tendo recomendado a prévia análise jurídica da Procuradoria-Geral do Município, atendida pelo Parecer nº 022/2026 – PJMNON.</p>
+          <p><strong>Art. 4º</strong> O procedimento de que trata este Edital possui caráter excepcional e:</p>
+          <p class="ed-item">I – não substitui nem altera o processo ordinário de escolha dos membros do Conselho Tutelar, realizado pelo voto direto, secreto, universal e facultativo, em data unificada, previsto no art. 139 do ECA e no art. 16 da Lei Municipal nº 121/2014;</p>
+          <p class="ed-item">II – destina-se exclusivamente à recomposição do cadastro de suplentes do mandato em curso;</p>
+          <p class="ed-item">III – não gera direito à titularidade, à nomeação ou à remuneração, mas apenas expectativa de convocação, na ordem de classificação, nos casos de vacância ou de afastamento de titular;</p>
+          <p class="ed-item">IV – não prorroga mandato nem produz efeitos para o quadriênio seguinte.</p>
+          <h4>CAPÍTULO III – DA COMISSÃO ESPECIAL E DA FISCALIZAÇÃO</h4>
+          <p><strong>Art. 5º</strong> O procedimento será conduzido por Comissão Especial, de composição paritária entre conselheiros representantes do governo e da sociedade civil, instituída pela Resolução nº 012/2026 – CMDCA, nos termos do art. 11 da Resolução nº 231/2022 – CONANDA e do art. 8º da Resolução nº 006/2026 – CMDCA.</p>
+          <p>§ 1º A Comissão Especial é composta por:</p>
+          <p class="ed-item">I – representantes do governo: Ana Lucia Pires Gomes Sampaio (titular) e Erllen Rayssa Vaz da Silva (suplente), pela Secretaria Municipal de Assistência Social – SEMAS; e Janize Peres Alagoas (titular) e Leila Maria da Costa Pereira (suplente), pela Secretaria Municipal de Educação – SEMED;</p>
+          <p class="ed-item">II – representantes da sociedade civil: Luciano Cabral Ferreira (titular) e Dailane Reis de Souza Cabral (suplente), pelo Instituto Lótus – IFDHS; e Louise Vinhote Ferreira (titular) e Jefferson Vasconcelos de Souza (suplente), pela Associação Pestalozzi – APNON.</p>
+          <p>§ 2º Não poderá integrar a Comissão Especial o conselheiro que seja candidato, ou cônjuge, companheiro ou parente, em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, de candidato inscrito.</p>
+          <p>§ 3º Compete à Comissão Especial:</p>
+          <p class="ed-item">I – analisar os pedidos de inscrição e dar ampla publicidade à relação dos inscritos;</p>
+          <p class="ed-item">II – processar e decidir as impugnações de candidatura e as denúncias de conduta vedada, assegurados o contraditório e a ampla defesa;</p>
+          <p class="ed-item">III – dar conhecimento formal das regras do procedimento aos candidatos habilitados, na abertura da sessão de votação;</p>
+          <p class="ed-item">IV – organizar a formação obrigatória e a sessão de votação, providenciar as cédulas e conduzir a apuração;</p>
+          <p class="ed-item">V – divulgar o resultado e resolver os casos omissos, com recurso à plenária do CMDCA.</p>
+          <p><strong>Art. 6º</strong> O procedimento será fiscalizado pelo Ministério Público, que será notificado, com antecedência mínima de 72 (setenta e duas) horas, de todas as reuniões deliberativas da Comissão Especial e do CMDCA relativas a este Edital, bem como de todas as decisões nelas proferidas e de todos os incidentes verificados (art. 11 da Resolução nº 231/2022 – CONANDA).</p>
+          <h4>CAPÍTULO IV – DO CRONOGRAMA</h4>
+          <p><strong>Art. 7º</strong> O procedimento obedecerá ao seguinte calendário:</p>
+          <div class="ed-tabela"><table><thead><tr><th>Etapa</th><th>Data</th></tr></thead><tbody><tr><td>Publicação do Edital</td><td>17/12/2026</td></tr><tr><td>Impugnação do Edital</td><td>18 e 21/12/2026</td></tr><tr><td>Inscrições pelo site e entrega da documentação</td><td>17 a 21/12/2026 (pelo site até as 23h59 do último dia; documentação física até as 12h30 do último dia)</td></tr><tr><td>Publicação da relação de inscritos</td><td>22/12/2026, até as 8h</td></tr><tr><td>Impugnação de candidaturas</td><td>Até a abertura da sessão plenária de 22/12/2026</td></tr><tr><td>Sessão plenária pública: análise documental e habilitação, julgamento das impugnações e dos recursos, apresentação dos candidatos, votação e apuração</td><td>22/12/2026, às 10h</td></tr><tr><td>Publicação do resultado da votação</td><td>22/12/2026, às 16h</td></tr><tr><td>Recurso contra o resultado da votação</td><td>23/12/2026</td></tr><tr><td>Julgamento dos recursos e homologação da classificação</td><td>28/12/2026</td></tr><tr><td>Formação obrigatória dos classificados</td><td>04 a 08/01/2027</td></tr><tr><td>Certificação e publicação do cadastro de suplentes aptos à convocação</td><td>11/01/2027</td></tr></tbody></table></div>
+          <p>Parágrafo único. Os prazos foram reduzidos em razão da urgência, como faculta o art. 16, § 3º, da Resolução nº 231/2022 – CONANDA; eventual alteração do calendário será publicada pelos mesmos meios de divulgação deste Edital, com antecedência mínima de 1 (um) dia útil.</p>
+          <h4>CAPÍTULO V – DOS PARTICIPANTES E DOS REQUISITOS</h4>
+          <p><strong>Art. 8º</strong> Poderão participar do procedimento, em igualdade de condições:</p>
+          <p class="ed-item">I – candidatos do último processo de escolha do Conselho Tutelar (2023), inclusive aqueles que renunciaram à suplência, mediante nova manifestação expressa de interesse;</p>
+          <p class="ed-item">II – novos interessados que atendam aos requisitos legais.</p>
+          <p>Parágrafo único. A participação no processo de escolha de 2023 e a atuação anterior como conselheiro tutelar, titular ou suplente, não geram prioridade na classificação, mas serão informadas ao colégio eleitoral, que poderá considerá-las livremente ao votar.</p>
+          <p><strong>Art. 9º</strong> São requisitos para a candidatura e para o exercício da função, nos termos do art. 133 do ECA e do art. 15 da Lei Municipal nº 121/2014:</p>
+          <p class="ed-item">I – reconhecida idoneidade moral;</p>
+          <p class="ed-item">II – idade superior a 21 (vinte e um) anos, na data da inscrição;</p>
+          <p class="ed-item">III – residir no Município de Nova Olinda do Norte há mais de 5 (cinco) anos;</p>
+          <p class="ed-item">IV – possuir diploma ou certificado de conclusão do ensino médio;</p>
+          <p class="ed-item">V – participar, com frequência de 100% (cem por cento), da formação obrigatória promovida pelo CMDCA sobre a política de atendimento à criança e ao adolescente, realizada após a votação, como condição para a convocação.</p>
+          <p>§ 1º Não se exige do candidato nenhum requisito além dos previstos no ECA e na legislação municipal (art. 7º, § 2º, da Resolução nº 231/2022 – CONANDA).</p>
+          <p>§ 2º Os requisitos deverão ser mantidos até a eventual convocação e durante todo o exercício da função.</p>
+          <p>§ 3º Nos termos do art. 15, § 1º, da Lei Municipal nº 121/2014, a Comissão Especial poderá examinar a idoneidade dos candidatos também por outros meios de prova admitidos em direito e realizar diligências para esclarecer aspecto relevante.</p>
+          <h4>CAPÍTULO VI – DOS IMPEDIMENTOS, DAS INELEGIBILIDADES E DAS INCOMPATIBILIDADES</h4>
+          <p><strong>Art. 10.</strong> São impedidos de servir no mesmo Conselho Tutelar os cônjuges, os companheiros, mesmo que em união homoafetiva, e os parentes em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive (art. 140 do ECA, art. 15, § 3º, da Lei Municipal nº 121/2014 e art. 15 da Resolução nº 231/2022 – CONANDA).</p>
+          <p>§ 1º O impedimento estende-se ao candidato em relação à autoridade judiciária e ao representante do Ministério Público com atuação na Justiça da Infância e da Juventude, em exercício na comarca.</p>
+          <p>§ 2º O impedimento será verificado no ato da inscrição e novamente no momento da convocação, em relação aos conselheiros tutelares então em exercício; constatado o impedimento, será convocado o suplente seguinte na ordem de classificação.</p>
+          <p><strong>Art. 11.</strong> Não poderá participar deste procedimento o conselheiro tutelar titular que tiver exercido o cargo por período consecutivo superior a um mandato e meio (art. 86, parágrafo único, da Lei Municipal nº 644/2021).</p>
+          <p><strong>Art. 12.</strong> Aplicam-se ao candidato as seguintes regras de incompatibilidade:</p>
+          <p class="ed-item">I – a função de Conselheiro Tutelar exige dedicação exclusiva, vedado o exercício concomitante de qualquer outra atividade pública ou privada (art. 38 da Resolução nº 231/2022 – CONANDA e art. 11, § 1º, da Lei Municipal nº 121/2014);</p>
+          <p class="ed-item">II – o membro do CMDCA que se inscrever deverá, simultaneamente, pedir seu afastamento do Conselho (art. 15, § 2º, da Lei Municipal nº 121/2014);</p>
+          <p class="ed-item">III – o servidor público deverá comprovar, até a convocação, a possibilidade de permanecer à disposição do Conselho Tutelar, observados os arts. 7º, 11, § 3º, e 29 da Lei Municipal nº 121/2014, vedada a acumulação de remunerações.</p>
+          <h4>CAPÍTULO VII – DAS INSCRIÇÕES E DA DOCUMENTAÇÃO</h4>
+          <p><strong>Art. 13.</strong> As inscrições são gratuitas e individuais, e serão realizadas no período fixado no art. 7º, preferencialmente pelo site https://pss-conselho-tutelar-non-2026.vercel.app.</p>
+          <p>§ 1º O candidato sem acesso à internet poderá realizar a inscrição na Secretaria Executiva do CMDCA, na Secretaria Municipal de Assistência Social (SEMAS), em dias úteis, no horário de expediente, com o auxílio da equipe de apoio.</p>
+          <p>§ 2º Cada candidato poderá manter apenas uma inscrição; nova inscrição com o mesmo CPF substituirá a anterior, mediante confirmação do candidato.</p>
+          <p>§ 3º A inscrição somente será considerada efetivada com a emissão do protocolo.</p>
+          <p><strong>Art. 14.</strong> São documentos obrigatórios para a habilitação, a serem enviados pelo site no ato da inscrição ou entregues em cópia na Secretaria Executiva do CMDCA até o último dia de inscrição:</p>
+          <p class="ed-item">I – documento oficial de identidade com foto;</p>
+          <p class="ed-item">II – CPF;</p>
+          <p class="ed-item">III – comprovante de residência no Município, acompanhado de declaração, sob as penas da lei, de que o candidato nele reside há mais de 5 (cinco) anos;</p>
+          <p class="ed-item">IV – diploma ou certificado de conclusão do ensino médio;</p>
+          <p class="ed-item">V – certidão de antecedentes criminais;</p>
+          <p class="ed-item">VI – fotografia recente do rosto do candidato.</p>
+          <p>§ 1º A Comissão Especial poderá exigir, a qualquer tempo, a apresentação dos documentos originais.</p>
+          <p>§ 2º A falta de qualquer documento obrigatório, ao término do prazo, implicará a inabilitação do candidato.</p>
+          <p><strong>Art. 15.</strong> É facultado ao candidato entregar, em formato físico, na Secretaria Executiva do CMDCA (SEMAS), até as 12h30min do último dia de inscrição, currículo resumido e comprovantes de experiência na área da infância e da adolescência, de formação e de atuação social, comunitária ou institucional.</p>
+          <p>Parágrafo único. Os documentos deste artigo não constituem requisito nem geram pontuação; serão colocados à disposição dos membros do colégio eleitoral, em igualdade de condições entre os candidatos, e servirão para o desempate previsto no art. 23.</p>
+          <h4>CAPÍTULO VIII – DAS ETAPAS E DA HABILITAÇÃO</h4>
+          <p><strong>Art. 16.</strong> O procedimento compreenderá as seguintes etapas:</p>
+          <p class="ed-item">I – inscrição;</p>
+          <p class="ed-item">II – análise documental e habilitação, de caráter eliminatório;</p>
+          <p class="ed-item">III – votação pelo colégio eleitoral, apuração e classificação;</p>
+          <p class="ed-item">IV – formação obrigatória dos classificados, exigida a frequência de 100% (cem por cento), como condição para a convocação;</p>
+          <p class="ed-item">V – certificação e publicação do cadastro de suplentes aptos à convocação.</p>
+          <p><strong>Art. 17.</strong> Encerradas as inscrições, a Comissão Especial publicará a relação dos inscritos na data fixada no art. 7º e, na sessão plenária de que trata o art. 20, antes da votação, decidirá sobre a habilitação de cada candidato, em decisão fundamentada, limitada à verificação dos requisitos do art. 9º, incisos I a IV, e dos impedimentos do Capítulo VI.</p>
+          <p><strong>Art. 18.</strong> Caso o número de candidatos habilitados seja inferior a 10 (dez), o CMDCA poderá reabrir o prazo de inscrições (art. 13, § 1º, da Resolução nº 231/2022 – CONANDA) ou, por decisão fundamentada na urgência, dar prosseguimento ao procedimento com os candidatos habilitados.</p>
+          <h4>CAPÍTULO IX – DA FORMAÇÃO OBRIGATÓRIA</h4>
+          <p><strong>Art. 19.</strong> A formação obrigatória será promovida pelo CMDCA após a votação, no período fixado no art. 7º, com duração mínima de 1 (uma) semana, e versará sobre a política de atendimento à criança e ao adolescente e sobre as atribuições e a rotina do Conselho Tutelar, sendo o local e o horário divulgados juntamente com o resultado da votação.</p>
+          <p>§ 1º Serão convocados para a formação todos os candidatos classificados.</p>
+          <p>§ 2º Ao final da formação, o CMDCA certificará os candidatos que obtiverem frequência de 100% (cem por cento) e publicará o cadastro de suplentes aptos à convocação, mantida a ordem de classificação da votação.</p>
+          <p>§ 3º O candidato classificado que não obtiver frequência de 100% (cem por cento) na formação será excluído do cadastro (art. 15, inciso V, da Lei Municipal nº 121/2014).</p>
+          <h4>CAPÍTULO X – DA VOTAÇÃO E DA CLASSIFICAÇÃO</h4>
+          <p><strong>Art. 20.</strong> A escolha será feita pelo colégio eleitoral formado pelos conselheiros de direitos titulares do CMDCA ou, na ausência destes, pelos respectivos suplentes, em sessão plenária extraordinária e pública, a realizar-se no dia 22 de dezembro de 2026, às 10h, convocada especialmente para esse fim e instalada com a presença da maioria absoluta dos membros do Conselho.</p>
+          <p>Parágrafo único. Não votará o conselheiro que seja cônjuge, companheiro ou parente, em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, de candidato habilitado, sendo substituído pelo respectivo suplente.</p>
+          <p><strong>Art. 21.</strong> Aberta a sessão, a Comissão Especial dará conhecimento formal das regras do procedimento aos candidatos, decidirá sobre a habilitação e sobre as impugnações e, julgados os recursos pela plenária, proclamará a relação definitiva dos habilitados.</p>
+          <p>Parágrafo único. Antes da votação, cada candidato habilitado poderá apresentar-se à plenária por até 5 (cinco) minutos, em ordem definida por sorteio, garantida a igualdade de condições.</p>
+          <p><strong>Art. 22.</strong> O voto será secreto, exercido em cédula rubricada pela Comissão Especial, podendo cada conselheiro votar em até 3 (três) candidatos, vedado mais de um voto no mesmo candidato.</p>
+          <p>Parágrafo único. Será nulo o voto que identificar o eleitor ou que indicar candidatos em número superior ao permitido.</p>
+          <p><strong>Art. 23.</strong> A apuração será pública e ocorrerá imediatamente após o encerramento da votação, lavrando-se ata, e os candidatos serão classificados como suplentes na ordem decrescente do número de votos recebidos, sendo o resultado publicado na mesma data, no horário fixado no art. 7º.</p>
+          <p>§ 1º Em caso de empate, terá preferência, sucessivamente, o candidato com: a) maior tempo de experiência comprovada na área da infância e da adolescência, na forma do art. 15; b) maior idade.</p>
+          <p>§ 2º Os candidatos poderão acompanhar a votação e a apuração, pessoalmente ou por fiscal previamente indicado à Comissão Especial.</p>
+          <p><strong>Art. 24.</strong> É vedado ao candidato, sob pena de cassação da candidatura, decidida pela Comissão Especial com direito a defesa e recurso à plenária do CMDCA (art. 8º da Resolução nº 231/2022 – CONANDA):</p>
+          <p class="ed-item">I – oferecer, prometer ou entregar bem ou vantagem de qualquer natureza a membro do colégio eleitoral;</p>
+          <p class="ed-item">II – valer-se de apoio político-partidário ou religioso, do favorecimento de autoridade pública ou de espaços, equipamentos e serviços da Administração Pública;</p>
+          <p class="ed-item">III – divulgar fatos sabidamente inverídicos ou ofender a honra de outros candidatos;</p>
+          <p class="ed-item">IV – compor chapa ou fazer campanha conjunta com outro candidato.</p>
+          <h4>CAPÍTULO XI – DAS IMPUGNAÇÕES E DOS RECURSOS</h4>
+          <p><strong>Art. 25.</strong> Qualquer cidadão poderá impugnar este Edital, por escrito e de forma fundamentada, no prazo de 2 (dois) dias úteis contados de sua publicação, cabendo a decisão à plenária do CMDCA.</p>
+          <p><strong>Art. 26.</strong> Qualquer cidadão poderá impugnar candidatura que não atenda aos requisitos exigidos, indicando os elementos de prova, por escrito, a partir da publicação da relação de inscritos, ou oralmente, na abertura da sessão plenária de que trata o art. 20, prazo este reduzido em razão da urgência, na forma do art. 16, § 3º, da Resolução nº 231/2022 – CONANDA.</p>
+          <p>§ 1º O candidato impugnado apresentará sua defesa na própria sessão, oralmente ou por escrito, antes da decisão.</p>
+          <p>§ 2º A Comissão Especial decidirá na mesma sessão, de forma fundamentada, podendo ouvir testemunhas, determinar a juntada de documentos e realizar diligências.</p>
+          <p><strong>Art. 27.</strong> Das decisões da Comissão Especial sobre habilitação ou impugnação de candidatura caberá recurso imediato à plenária do CMDCA, oral ou escrito, que o julgará na mesma sessão, antes da votação (art. 11, § 5º, da Resolução nº 231/2022 – CONANDA).</p>
+          <p>Parágrafo único. A relação definitiva dos candidatos habilitados constará da ata da sessão, com cópia ao Ministério Público.</p>
+          <p><strong>Art. 28.</strong> Do resultado da votação caberá recurso à plenária do CMDCA, no prazo de 1 (um) dia útil contado de sua publicação, limitado a vícios da votação ou da apuração.</p>
+          <p><strong>Art. 29.</strong> As impugnações e os recursos serão protocolados na Secretaria Executiva do CMDCA (SEMAS), em dias úteis, no horário de expediente, e as decisões, sempre fundamentadas, serão publicadas na forma do art. 35.</p>
+          <p>Parágrafo único. Não serão conhecidos impugnações e recursos apresentados fora do prazo ou sem fundamentação, e não será admitida, na fase recursal, a juntada de documento obrigatório que deveria ter sido apresentado no prazo de inscrição.</p>
+          <h4>CAPÍTULO XII – DA CONVOCAÇÃO, DA REMUNERAÇÃO, DA JORNADA, DOS DIREITOS E DOS DEVERES</h4>
+          <p><strong>Art. 30.</strong> Ocorrendo vacância ou afastamento de conselheiro tutelar titular, o suplente será convocado pelo Poder Executivo Municipal, de acordo com a ordem de classificação publicada, observados o art. 6º, § 2º, da Lei Municipal nº 121/2014 e o art. 16 da Resolução nº 231/2022 – CONANDA.</p>
+          <p><strong>Art. 31.</strong> A remuneração mensal da função é de R$ 2.472,50 (dois mil, quatrocentos e setenta e dois reais e cinquenta centavos), nos termos do art. 11 da Lei Municipal nº 121/2014, devida exclusivamente ao suplente convocado, de forma proporcional aos dias de efetivo exercício.</p>
+          <p><strong>Art. 32.</strong> O regime é de dedicação exclusiva, com jornada de 30 (trinta) horas semanais, além de plantões ou sobreaviso para os casos emergenciais, na forma dos arts. 8º a 11 da Lei Municipal nº 121/2014, em igualdade de condições com os demais membros do Conselho Tutelar.</p>
+          <p><strong>Art. 33.</strong> Durante o exercício, o suplente convocado terá os direitos assegurados no art. 134 do ECA e na Lei Municipal nº 121/2014 e estará sujeito aos deveres e às vedações previstos nos arts. 40 e 41 da Resolução nº 231/2022 – CONANDA e na legislação municipal, entre eles:</p>
+          <p class="ed-item">I – manter conduta pública e particular ilibada e zelar pelo prestígio da instituição;</p>
+          <p class="ed-item">II – desempenhar suas funções com zelo, presteza e dedicação, cumprindo a jornada e os plantões;</p>
+          <p class="ed-item">III – submeter suas manifestações à deliberação do colegiado do Conselho Tutelar;</p>
+          <p class="ed-item">IV – preservar a identidade das crianças e dos adolescentes atendidos e guardar sigilo sobre os casos;</p>
+          <p class="ed-item">V – residir no Município;</p>
+          <p class="ed-item">VI – não receber vantagem pessoal de qualquer natureza nem se valer da função para proveito próprio, de terceiros ou para atividade político-partidária.</p>
+          <h4>CAPÍTULO XIII – DA VALIDADE DO CADASTRO</h4>
+          <p><strong>Art. 34.</strong> O cadastro de suplentes formado por este procedimento terá validade da data de sua homologação até o término do mandato em curso (quadriênio 2024–2027), encerrando-se com a posse dos conselheiros escolhidos no próximo processo ordinário de escolha (art. 139, § 2º, do ECA), vedada a sua prorrogação.</p>
+          <h4>CAPÍTULO XIV – DA PUBLICIDADE</h4>
+          <p><strong>Art. 35.</strong> Este Edital e todos os atos do procedimento — relação de inscritos, resultado da habilitação, julgamento de impugnações e de recursos, convocação para a formação e para a sessão de votação, resultado da votação e resultado final — serão publicados:</p>
+          <p class="ed-item">I – no Diário Oficial dos Municípios do Estado do Amazonas;</p>
+          <p class="ed-item">II – no mural da Secretaria Municipal de Assistência Social (SEMAS), sede do CMDCA, e no mural da Prefeitura Municipal;</p>
+          <p class="ed-item">III – no sítio eletrônico oficial da Prefeitura Municipal e no site de inscrições;</p>
+          <p class="ed-item">IV – em rádio local, nas redes sociais oficiais e nos demais meios de comunicação acessíveis à população.</p>
+          <p>§ 1º A divulgação será acompanhada de informações sobre as atribuições do Conselho Tutelar (art. 10, § 1º, da Resolução nº 231/2022 – CONANDA).</p>
+          <p>§ 2º É de responsabilidade do candidato acompanhar as publicações.</p>
+          <h4>CAPÍTULO XV – DISPOSIÇÕES FINAIS</h4>
+          <p><strong>Art. 36.</strong> A inscrição implica o conhecimento e a aceitação das regras deste Edital.</p>
+          <p><strong>Art. 37.</strong> A constatação, a qualquer tempo, de declaração falsa ou de documento inidôneo implicará a exclusão do candidato do procedimento ou do cadastro, sem prejuízo das responsabilidades cabíveis.</p>
+          <p><strong>Art. 38.</strong> Os dados pessoais fornecidos pelos candidatos serão tratados exclusivamente para as finalidades deste procedimento, nos termos da Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais).</p>
+          <p><strong>Art. 39.</strong> Os casos omissos serão resolvidos pela Comissão Especial, com recurso à plenária do CMDCA.</p>
+          <p><strong>Art. 40.</strong> Este Edital entra em vigor na data de sua publicação.</p>
+          <p class="ed-d">Nova Olinda do Norte – AM, 16 de dezembro de 2026.</p>
+          <p class="ed-c"><strong>LUCIANO CABRAL FERREIRA</strong></p>
+          <p class="ed-c"><strong>Presidente do CMDCA-NON</strong></p>
+          <!-- EDITAL:FIM -->
+        </div>
+      </details>
     </section>
 
     <div id="telaForm" hidden>
@@ -1612,7 +1788,7 @@
       if (!/^https:\/\/[^\s"<>]+$/.test(EDITAL_URL)) return;
       const a = $("editalLink");
       a.href = EDITAL_URL; a.hidden = false;
-      $("editalTexto").textContent = "Leia o edital antes de fazer a inscrição.";
+      $("editalTexto").textContent = "Leia o edital antes de fazer a inscrição. A versão publicada no Diário Oficial pode ser baixada abaixo.";
     }
 
     function iniciar() {
