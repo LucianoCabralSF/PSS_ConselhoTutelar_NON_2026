@@ -218,3 +218,27 @@ test('arquivos: total de 20 MB passa, acima disso é recusado', () => {
   const r = recusa(corpoValido({ arquivos: vinteECinco }));
   assert.match(r.mensagem, /20 MB/);
 });
+
+// ---------------------------------------------------------------- currículo e certificados (opcionais)
+const titulo = (n, extra = {}) => ({ fieldName: 'titulo_' + n, fileName: 'certificado ' + n + '.pdf', mimeType: 'application/pdf', base64: PDF_B64, ...extra });
+const cincoTitulos = () => [1, 2, 3, 4, 5].map((n) => titulo(n));
+
+test('arquivos opcionais (currículo e certificados): até 5, aceitos no upload E na entrega física', () => {
+  assert.equal(validar(corpoValido()).ok, true, 'sem nenhum opcional continua valendo');
+  const r = validar(corpoValido({ arquivos: [...arquivosCompletos(), ...cincoTitulos()] }));
+  assert.equal(r.ok, true);
+  assert.equal(r.dados.arquivos.length, 11);
+  // entrega física: dos obrigatórios só a selfie conta; os opcionais entram
+  const f = validar(corpoValido({ documentDeliveryOption: 'physical', arquivos: [arquivosCompletos()[0], titulo(1), titulo(2)] }));
+  assert.equal(f.ok, true);
+  assert.deepEqual(f.dados.arquivos.map((a) => a.fieldName), ['selfie', 'titulo_1', 'titulo_2']);
+});
+
+test('arquivos opcionais: o 6º, o repetido e o estragado são recusados; e não dispensam documento obrigatório', () => {
+  recusa(corpoValido({ arquivos: [...arquivosCompletos(), titulo(6)] }), 'arquivos');
+  recusa(corpoValido({ arquivos: [...arquivosCompletos(), titulo(1), titulo(1)] }), 'titulo_1');
+  recusa(corpoValido({ arquivos: [...arquivosCompletos(), titulo(2, { mimeType: 'image/png' })] }), 'titulo_2'); // bytes de PDF, dito PNG
+  recusa(corpoValido({ documentDeliveryOption: 'physical', arquivos: [arquivosCompletos()[0], titulo(3, { base64: '!!!!' })] }), 'titulo_3');
+  const semRg = arquivosCompletos().filter((a) => a.fieldName !== 'rg');
+  recusa(corpoValido({ arquivos: [...semRg, ...cincoTitulos()] }), 'rg');
+});

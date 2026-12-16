@@ -3,7 +3,7 @@
 // (formato texto no appendRow, leitura atrasada) está descrito no relatório como NÃO MEDIDO.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ambientePronto, plano, corpoValido, arquivosCompletos, CPF_A, CPF_B, CPF_ZERO } from './ajuda.mjs';
+import { ambientePronto, plano, corpoValido, arquivosCompletos, CPF_A, CPF_B, CPF_ZERO, PDF_B64 } from './ajuda.mjs';
 
 const CONFIG_INICIO = '2026-12-11T00:00:00-04:00';
 
@@ -477,4 +477,50 @@ test('toda resposta é JSON com ok boolean', () => {
     const j = JSON.parse(saida.getContent());
     assert.equal(typeof j.ok, 'boolean');
   }
+});
+
+// ---------------------------------------------------------------- currículo e certificados (opcionais)
+const doisTitulos = () => [1, 2].map((n) => ({ fieldName: 'titulo_' + n, fileName: 'Curso ' + n + '.pdf', mimeType: 'application/pdf', base64: PDF_B64 }));
+
+test('inscrever com currículo e certificados: salva os arquivos e preenche as colunas novas; sem eles, ficam vazias', () => {
+  const amb = ambientePronto();
+  const r = amb.post(corpoValido({ arquivos: [...arquivosCompletos(), ...doisTitulos()] }));
+  assert.equal(r.ok, true);
+  const l = amb.inscricoes().linhasComoObjetos()[0];
+  assert.match(l.ARQ_TITULO_1_URL, /^https:\/\/drive\.example\//);
+  assert.equal(l.NOME_ARQ_TITULO_2, 'titulo_2_Curso_2.pdf');
+  assert.equal(l.ARQ_TITULO_3_URL, '');
+  assert.equal(l.STATUS, 'ATIVA');
+  assert.equal(amb.pastas.find((p) => p.nome.startsWith('Maria')).arquivos.length, 8);
+  // par: quem não manda opcional
+  const outro = ambientePronto();
+  assert.equal(outro.post(corpoValido()).ok, true);
+  assert.equal(outro.inscricoes().linhasComoObjetos()[0].ARQ_TITULO_1_URL, '');
+  assert.equal(outro.pastas.find((p) => p.nome.startsWith('Maria')).arquivos.length, 6);
+});
+
+test('entrega física com certificados: grava a selfie e os opcionais', () => {
+  const amb = ambientePronto();
+  const r = amb.post(corpoValido({ documentDeliveryOption: 'physical', arquivos: [arquivosCompletos()[0], ...doisTitulos()] }));
+  assert.equal(r.ok, true);
+  const l = amb.inscricoes().linhasComoObjetos()[0];
+  assert.equal(l.FORMA_ENTREGA_DOCUMENTOS, 'ENTREGA_FISICA');
+  assert.equal(l.ARQ_RG_URL, '');
+  assert.match(l.ARQ_TITULO_2_URL, /^https:/);
+  assert.equal(amb.pastas.find((p) => p.nome.startsWith('Maria')).arquivos.length, 3);
+});
+
+test('planilha que ainda NÃO tem as colunas novas: a inscrição com certificado grava assim mesmo e o arquivo fica na pasta', () => {
+  const amb = ambientePronto();
+  const cab = amb.inscricoes().grade[0];
+  const corte = cab.indexOf('ARQ_TITULO_1_URL');
+  assert.ok(corte > 0, 'controle: o cabeçalho novo tem a coluna');
+  amb.inscricoes().grade.forEach((linha) => linha.splice(corte));
+  const r = amb.post(corpoValido({ arquivos: [...arquivosCompletos(), ...doisTitulos()] }));
+  assert.equal(r.ok, true);
+  const l = amb.inscricoes().linhasComoObjetos()[0];
+  assert.equal('ARQ_TITULO_1_URL' in l, false);
+  assert.equal(l.STATUS, 'ATIVA');
+  assert.match(l.PASTA_CANDIDATO_URL, /^https:/);
+  assert.equal(amb.pastas.find((p) => p.nome.startsWith('Maria')).arquivos.length, 8);
 });

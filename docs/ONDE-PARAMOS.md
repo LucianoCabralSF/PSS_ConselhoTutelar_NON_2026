@@ -12,7 +12,7 @@
   produção (a Vercel publica sozinha a cada envio para a `main`).
 - **Backend:** Apps Script ligado à planilha, publicado na versão 2. O endereço `/exec` está no
   `API_URL` do `index.html`.
-- **Testes do backend:** `node --test apps-script/testes/*.test.mjs` — 92 testes em 6 arquivos
+- **Testes do backend:** `node --test apps-script/testes/*.test.mjs` — 97 testes em 6 arquivos
   (medido em 10/12).
 
 ## ✅ Teste de ponta a ponta — 15/12/2026, 09h51 de Manaus

@@ -34,6 +34,9 @@ var MARCA_TTL_S = 300;
 
 var TIPOS_ACEITOS = ['application/pdf', 'image/jpeg', 'image/png'];
 var CAMPOS_ARQUIVO = ['selfie', 'rg', 'cpf', 'comprovante_residencia', 'certificado_escolaridade', 'certidoes_negativas'];
+// Currículo e certificados diversos: OPCIONAIS, até 5, aceitos tanto no envio pelo site quanto na entrega física.
+var CAMPOS_ARQUIVO_OPCIONAIS = ['titulo_1', 'titulo_2', 'titulo_3', 'titulo_4', 'titulo_5'];
+var CAMPOS_ARQUIVO_TODOS = CAMPOS_ARQUIVO.concat(CAMPOS_ARQUIVO_OPCIONAIS);
 
 var LIMITES = {
   maxArquivoBytes: 5 * 1024 * 1024,
@@ -70,7 +73,10 @@ var COLUNAS_INSCRICOES = [
   'ARQ_CERTIFICADO_ESCOLARIDADE_URL', 'ARQ_CERTIDOES_NEGATIVAS_URL',
   'NOME_ARQ_SELFIE', 'NOME_ARQ_RG', 'NOME_ARQ_CPF', 'NOME_ARQ_COMPROVANTE_RESIDENCIA',
   'NOME_ARQ_CERTIFICADO_ESCOLARIDADE', 'NOME_ARQ_CERTIDOES_NEGATIVAS',
-  'OBSERVACOES', 'TIPO_REGISTRO', 'STATUS', 'SUBSTITUI_PROTOCOLO_ANTERIOR'
+  'OBSERVACOES', 'TIPO_REGISTRO', 'STATUS', 'SUBSTITUI_PROTOCOLO_ANTERIOR',
+  // Acrescentadas em 16/12/2026, no FIM, para não deslocar as colunas de quem já tem a planilha.
+  'ARQ_TITULO_1_URL', 'ARQ_TITULO_2_URL', 'ARQ_TITULO_3_URL', 'ARQ_TITULO_4_URL', 'ARQ_TITULO_5_URL',
+  'NOME_ARQ_TITULO_1', 'NOME_ARQ_TITULO_2', 'NOME_ARQ_TITULO_3', 'NOME_ARQ_TITULO_4', 'NOME_ARQ_TITULO_5'
 ];
 var COLUNAS_OBRIGATORIAS = ['PROTOCOLO', 'CPF', 'DATA_NASCIMENTO', 'STATUS', 'TIPO_REGISTRO'];
 
@@ -431,7 +437,7 @@ function validarInscricao_(corpo, agoraMs) {
 function validarArquivos_(arquivos, opcao) {
   function falha(mensagem, campo) { return { ok: false, codigo: 'VALIDACAO', mensagem: mensagem, campo: campo }; }
   if (!Array.isArray(arquivos)) return falha('Envie os documentos.', 'arquivos');
-  if (arquivos.length > CAMPOS_ARQUIVO.length * 2) return falha('Arquivos demais no envio.', 'arquivos');
+  if (arquivos.length > CAMPOS_ARQUIVO_TODOS.length * 2) return falha('Arquivos demais no envio.', 'arquivos');
   var exigidos = opcao === 'physical' ? ['selfie'] : CAMPOS_ARQUIVO;
   var itens = [];
   var vistos = {};
@@ -440,8 +446,9 @@ function validarArquivos_(arquivos, opcao) {
     var a = arquivos[i];
     if (!a || typeof a !== 'object') return falha('Arquivo inválido.', 'arquivos');
     var campo = a.fieldName;
-    if (CAMPOS_ARQUIVO.indexOf(campo) === -1) return falha('Tipo de documento não permitido.', 'arquivos');
-    if (exigidos.indexOf(campo) === -1) continue; // entrega física: só a selfie conta, o resto é ignorado
+    if (CAMPOS_ARQUIVO_TODOS.indexOf(campo) === -1) return falha('Tipo de documento não permitido.', 'arquivos');
+    // Entrega física: dos obrigatórios só a selfie conta (o resto é ignorado); os opcionais valem sempre.
+    if (exigidos.indexOf(campo) === -1 && CAMPOS_ARQUIVO_OPCIONAIS.indexOf(campo) === -1) continue;
     if (vistos[campo]) return falha('Documento repetido: ' + campo + '.', campo);
     vistos[campo] = true;
     if (typeof a.fileName !== 'string' || !a.fileName.trim() || a.fileName.length > LIMITES.maxNomeArquivo) {
@@ -806,7 +813,7 @@ function inscrever_(corpo) {
       // Preenchido pelo backend a partir da planilha; nunca pelo que a página mandar.
       SUBSTITUI_PROTOCOLO_ANTERIOR: ativa ? ativa.protocolo : ''
     };
-    CAMPOS_ARQUIVO.forEach(function (c) {
+    CAMPOS_ARQUIVO_TODOS.forEach(function (c) {
       var s = salvos[c];
       vals['ARQ_' + c.toUpperCase() + '_URL'] = s ? s.url : '';
       vals['NOME_ARQ_' + c.toUpperCase()] = s ? s.nome : '';

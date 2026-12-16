@@ -319,7 +319,7 @@
       <ol class="passos">
         <li><strong>Leia o edital</strong>, no quadro logo abaixo.</li>
         <li><strong>Marque as declarações</strong> e toque em “Continuar para a inscrição”.</li>
-        <li><strong>Preencha seus dados e envie os documentos:</strong> selfie, RG, CPF, comprovante de residência, certificado de escolaridade e antecedentes criminais. Se preferir, você pode entregar as cópias na Secretaria Executiva do CMDCA.</li>
+        <li><strong>Preencha seus dados e envie os documentos:</strong> selfie, RG, CPF, comprovante de residência, certificado de escolaridade e antecedentes criminais. Se quiser, anexe também até 5 arquivos de currículo e certificados. Tudo pode ser enviado pelo site ou entregue em papel na Secretaria Executiva do CMDCA: você escolhe.</li>
         <li><strong>Guarde o protocolo</strong> que aparece no final. Ele é o comprovante da sua inscrição.</li>
       </ol>
       <p id="passosDatas">A votação do CMDCA será em <strong>22/12/2026, às 10h</strong>, e o resultado sai no mesmo dia, às 16h. O calendário completo está no art. 7º do edital.</p>
@@ -410,7 +410,7 @@
           <p class="ed-item">VI – fotografia recente do rosto do candidato.</p>
           <p>§ 1º A Comissão Especial poderá exigir, a qualquer tempo, a apresentação dos documentos originais.</p>
           <p>§ 2º A falta de qualquer documento obrigatório, ao término do prazo, implicará a inabilitação do candidato.</p>
-          <p><strong>Art. 15.</strong> É facultado ao candidato entregar, em formato físico, na Secretaria Executiva do CMDCA (SEMAS), até as 12h30min do último dia de inscrição, currículo resumido e comprovantes de experiência na área da infância e da adolescência, de formação e de atuação social, comunitária ou institucional.</p>
+          <p><strong>Art. 15.</strong> É facultado ao candidato apresentar currículo resumido e comprovantes de experiência na área da infância e da adolescência, de formação e de atuação social, comunitária ou institucional, à sua escolha: pelo site, no ato da inscrição, limitados a 5 (cinco) arquivos; ou em formato físico, na Secretaria Executiva do CMDCA (SEMAS), até as 12h30min do último dia de inscrição.</p>
           <p>Parágrafo único. Os documentos deste artigo não constituem requisito nem geram pontuação; serão colocados à disposição dos membros do colégio eleitoral, em igualdade de condições entre os candidatos, e servirão para o desempate previsto no art. 23.</p>
           <h4>CAPÍTULO VIII – DAS ETAPAS E DA HABILITAÇÃO</h4>
           <p><strong>Art. 16.</strong> O procedimento compreenderá as seguintes etapas:</p>
@@ -689,6 +689,12 @@
             <small class="erro" id="erro-arquivosTotal" tabindex="-1"></small>
           </section>
 
+          <section class="secao" aria-labelledby="h-titulos">
+            <h3 id="h-titulos">Currículo e certificados (opcional)</h3>
+            <p class="dica" style="margin:0 0 12px">Se quiser, anexe <strong>até 5 arquivos</strong>: currículo, certificados de cursos, comprovantes de experiência na área da infância e da adolescência ou de atuação social. Escolha os que você considera mais importantes para o processo. Não é obrigatório e não gera pontuação. Você também pode entregar esses documentos em papel na Secretaria Executiva do CMDCA, até as 12h30 do último dia de inscrição.</p>
+            <div class="grade grade-2" id="slotTitulos"></div>
+          </section>
+
           <section class="secao" aria-labelledby="h-decl-ok">
             <h3 id="h-decl-ok">Declarações</h3>
             <p class="decl-ok">Você já marcou as quatro declarações na etapa anterior.</p>
@@ -785,7 +791,12 @@
       { campo: "cpf", rotulo: "Documento de CPF", nome: "CPF" },
       { campo: "comprovante_residencia", rotulo: "Comprovante de residência", nome: "Comprovante de residência" },
       { campo: "certificado_escolaridade", rotulo: "Certificado de escolaridade", nome: "Certificado de escolaridade" },
-      { campo: "certidoes_negativas", rotulo: "Antecedentes criminais", nome: "Antecedentes criminais" }
+      { campo: "certidoes_negativas", rotulo: "Antecedentes criminais", nome: "Antecedentes criminais" },
+      { campo: "titulo_1", rotulo: "Currículo ou certificado 1 (opcional)", nome: "Currículo ou certificado 1", opcional: true },
+      { campo: "titulo_2", rotulo: "Currículo ou certificado 2 (opcional)", nome: "Currículo ou certificado 2", opcional: true },
+      { campo: "titulo_3", rotulo: "Currículo ou certificado 3 (opcional)", nome: "Currículo ou certificado 3", opcional: true },
+      { campo: "titulo_4", rotulo: "Currículo ou certificado 4 (opcional)", nome: "Currículo ou certificado 4", opcional: true },
+      { campo: "titulo_5", rotulo: "Currículo ou certificado 5 (opcional)", nome: "Currículo ou certificado 5", opcional: true }
     ];
     const CAMPOS_TEXTO_RASCUNHO = [
       "nomeCompleto", "cpf", "rg", "dataNascimento", "estadoCivil", "email", "redeSocial", "telefone",
@@ -1135,7 +1146,7 @@
         entrada.accept = a.soImagem ? ".jpg,.jpeg,.png,image/jpeg,image/png" : ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png";
         if (a.capture) entrada.setAttribute("capture", a.capture);
         entrada.setAttribute("aria-describedby", "st_" + a.campo + " erro-arq_" + a.campo);
-        if (a.campo !== "selfie") entrada.setAttribute("aria-required", "true");
+        if (a.campo !== "selfie" && !a.opcional) entrada.setAttribute("aria-required", "true");
 
         const status = document.createElement("p");
         status.className = "arq-status";
@@ -1154,7 +1165,7 @@
         erro.id = "erro-arq_" + a.campo;
 
         cartao.append(rotulo, entrada, status, remover, erro);
-        (a.campo === "selfie" ? $("slotSelfie") : $("slotDocs")).appendChild(cartao);
+        (a.campo === "selfie" ? $("slotSelfie") : (a.opcional ? $("slotTitulos") : $("slotDocs"))).appendChild(cartao);
 
         entrada.addEventListener("change", () => aoEscolherArquivo(a, entrada));
         remover.addEventListener("click", () => {
@@ -1289,7 +1300,7 @@
     function arquivosParaEnviar() {
       const lista = [];
       ARQUIVOS.forEach((a) => {
-        if (estado.entrega === "physical" && a.campo !== "selfie") return;
+        if (estado.entrega === "physical" && a.campo !== "selfie" && !a.opcional) return; // opcionais valem nas duas formas de entrega
         if (estado.arquivos[a.campo]) lista.push({ cfg: a, item: estado.arquivos[a.campo] });
       });
       return lista;
@@ -1301,7 +1312,7 @@
       if (estado.entrega === "physical") {
         badge.textContent = "Entrega na Secretaria";
       } else {
-        const n = ARQUIVOS.filter((a) => a.campo !== "selfie" && estado.arquivos[a.campo]).length;
+        const n = ARQUIVOS.filter((a) => a.campo !== "selfie" && !a.opcional && estado.arquivos[a.campo]).length;
         badge.textContent = "";
         const span = document.createElement("span");
         span.id = "selectedFilesCount";
@@ -1394,7 +1405,7 @@
 
       if (d.documentDeliveryOption === "upload") {
         ARQUIVOS.forEach((a) => {
-          if (a.campo !== "selfie" && !estado.arquivos[a.campo]) add("arq_" + a.campo, "Anexe este documento: " + a.nome + ".");
+          if (a.campo !== "selfie" && !a.opcional && !estado.arquivos[a.campo]) add("arq_" + a.campo, "Anexe este documento: " + a.nome + ".");
         });
       }
       const total = totalBytes();
@@ -1754,6 +1765,7 @@
         "Comprovante de residência: " + arq("comprovante_residencia"),
         "Certificado de escolaridade: " + arq("certificado_escolaridade"),
         "Antecedentes criminais: " + arq("certidoes_negativas"),
+        ...ARQUIVOS.filter((a) => a.opcional && c.arquivos[a.campo]).map((a) => a.nome + ": " + c.arquivos[a.campo]),
         "",
         "DECLARAÇÕES ASSINALADAS",
         "Disponibilidade para a função: " + simNao(d.declaraDisponibilidade),

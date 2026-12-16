@@ -29,6 +29,9 @@ test('primeira vez: cria abas, cabeçalho (IDADE no lugar de IDADE_DECLARADA), C
   const cab = amb.inscricoes().grade[0];
   const esperado = [...COLUNAS_ABRIL];
   esperado.splice(esperado.indexOf('DATA_NASCIMENTO') + 1, 0, 'IDADE');
+  // Currículo e certificados (16/12/2026): colunas novas SEMPRE no fim, para não deslocar as de abril.
+  for (const n of [1, 2, 3, 4, 5]) esperado.push('ARQ_TITULO_' + n + '_URL');
+  for (const n of [1, 2, 3, 4, 5]) esperado.push('NOME_ARQ_TITULO_' + n);
   assert.deepEqual(plano(cab), esperado, 'mesmos nomes do backend de abril, IDADE no lugar de IDADE_DECLARADA');
   assert.equal(cab.includes('IDADE_DECLARADA'), false);
   const cfg = plano(amb.config().grade);
